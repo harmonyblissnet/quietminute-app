@@ -9,8 +9,8 @@
 
 const CONTACT = "hello@naomietnel.com";
 const KVK = "42083997";
-const UPDATED_EN = "Last updated: 11 June 2026";
-const UPDATED_NL = "Laatst bijgewerkt: 11 juni 2026";
+const UPDATED_EN = "Last updated: 27 November 2026";
+const UPDATED_NL = "Laatst bijgewerkt: 27 november 2026";
 
 export function PrivacyStatement({ onBack }: { onBack: () => void }) {
   return (
@@ -38,22 +38,17 @@ export function PrivacyStatement({ onBack }: { onBack: () => void }) {
 
       <h2>The only data we process</h2>
       <p>
-        <strong>A members account (optional).</strong> If you create an account,
-        we store your email address and what's needed to sign you in, through
-        Supabase (our authentication and database provider). We use it only to
-        give you access to your account.
+        <strong>No account, no email.</strong> The free practice and the paid
+        layer both work without signing up. We don't ask for your name or email
+        to use The Quiet Minute.
       </p>
       <p>
-        <strong>The waitlist (optional).</strong> If you join the waitlist for
-        The Daily Practice, we store your email address so we can tell you when
-        it opens, through MailerLite. You can unsubscribe anytime via the link in
-        any email.
-      </p>
-      <p>
-        <strong>Payments (when available).</strong> When the paid layer opens,
-        payments are handled by Lemon Squeezy, acting as Merchant of Record (the
-        seller on record). They process your payment securely; we receive
-        confirmation of your purchase, not your card details.
+        <strong>Unlocking The Daily Practice.</strong> You can buy it once through
+        Gumroad, who act as Merchant of Record (the seller on record) and process
+        your payment securely — we receive confirmation of your purchase, not your
+        card details. To open it, you enter your Gumroad license key, or a member
+        access code from our Substack. That key or code is checked on our own
+        server and then remembered only on your device; we don't store it for you.
       </p>
       <p>
         <strong>Running the site.</strong> The site is hosted by Vercel. As with
@@ -63,15 +58,15 @@ export function PrivacyStatement({ onBack }: { onBack: () => void }) {
 
       <h2>Cookies</h2>
       <p>
-        We use no advertising or cross-site tracking cookies. If you sign in, a
-        small amount of functional storage keeps you signed in — nothing more.
+        We use no advertising or cross-site tracking cookies. A small amount of
+        on-device storage remembers your unlock, your check-ins, and your chosen
+        language — and never leaves your device.
       </p>
 
       <h2>Who processes data for us</h2>
       <p>
-        Supabase (accounts), MailerLite (waitlist), Vercel (hosting), and Lemon
-        Squeezy (payments). Each is bound to protect your data and has its own
-        privacy policy.
+        Gumroad (payments) and Vercel (hosting). Each is bound to protect your
+        data and has its own privacy policy.
       </p>
 
       <h2>Your rights</h2>
@@ -86,9 +81,9 @@ export function PrivacyStatement({ onBack }: { onBack: () => void }) {
 
       <h2>Keeping your data</h2>
       <p>
-        We keep your waitlist email until you unsubscribe or we close the list,
-        and your account data for as long as you have an account. Ask us to
-        delete it sooner and we will.
+        We don't keep your practice content or your unlock key on our servers.
+        Your check-ins and your unlock live on your device until you clear them.
+        Gumroad keeps its own record of your purchase.
       </p>
 
       <h2>Children</h2>
@@ -126,23 +121,18 @@ export function PrivacyStatement({ onBack }: { onBack: () => void }) {
 
         <h2>De enige gegevens die we verwerken</h2>
         <p>
-          <strong>Een ledenaccount (optioneel).</strong> Maak je een account, dan
-          bewaren we je e-mailadres en wat nodig is om je in te loggen, via
-          Supabase (onze provider voor authenticatie en database). We gebruiken
-          het alleen om je toegang te geven tot je account.
+          <strong>Geen account, geen e-mail.</strong> Zowel de gratis oefening als
+          de betaalde laag werken zonder je aan te melden. We vragen je naam of
+          e-mail niet om The Quiet Minute te gebruiken.
         </p>
         <p>
-          <strong>De wachtlijst (optioneel).</strong> Schrijf je je in voor de
-          wachtlijst van The Daily Practice, dan bewaren we je e-mailadres om je
-          te laten weten wanneer het opengaat, via MailerLite. Je kunt je altijd
-          uitschrijven via de link in elke e-mail.
-        </p>
-        <p>
-          <strong>Betalingen (zodra beschikbaar).</strong> Als de betaalde laag
-          opengaat, verlopen betalingen via Lemon Squeezy, dat optreedt als
-          Merchant of Record (de officiële verkoper). Zij verwerken je betaling
-          veilig; wij ontvangen een bevestiging van je aankoop, niet je
-          kaartgegevens.
+          <strong>The Daily Practice ontgrendelen.</strong> Je kunt het eenmalig
+          kopen via Gumroad, dat optreedt als Merchant of Record (de officiële
+          verkoper) en je betaling veilig verwerkt — wij ontvangen een bevestiging
+          van je aankoop, niet je kaartgegevens. Om het te openen voer je je
+          Gumroad-licentiesleutel in, of een ledencode van onze Substack. Die
+          sleutel of code wordt op onze eigen server gecontroleerd en daarna alleen
+          op jouw apparaat onthouden; wij bewaren 'm niet voor je.
         </p>
         <p>
           <strong>De site draaiende houden.</strong> De site wordt gehost door
@@ -153,16 +143,15 @@ export function PrivacyStatement({ onBack }: { onBack: () => void }) {
 
         <h2>Cookies</h2>
         <p>
-          We gebruiken geen advertentie- of trackingcookies. Log je in, dan wordt
-          een klein beetje functionele opslag gebruikt om je ingelogd te houden —
-          meer niet.
+          We gebruiken geen advertentie- of trackingcookies. Een klein beetje
+          opslag op je apparaat onthoudt je ontgrendeling, je check-ins en je
+          gekozen taal — en verlaat je apparaat nooit.
         </p>
 
         <h2>Wie gegevens voor ons verwerkt</h2>
         <p>
-          Supabase (accounts), MailerLite (wachtlijst), Vercel (hosting) en Lemon
-          Squeezy (betalingen). Elk is verplicht je gegevens te beschermen en
-          heeft een eigen privacybeleid.
+          Gumroad (betalingen) en Vercel (hosting). Elk is verplicht je gegevens
+          te beschermen en heeft een eigen privacybeleid.
         </p>
 
         <h2>Je rechten</h2>
@@ -177,9 +166,9 @@ export function PrivacyStatement({ onBack }: { onBack: () => void }) {
 
         <h2>Hoelang we gegevens bewaren</h2>
         <p>
-          We bewaren je wachtlijst-e-mail tot je je uitschrijft of we de lijst
-          sluiten, en je accountgegevens zolang je een account hebt. Vraag je ons
-          het eerder te verwijderen, dan doen we dat.
+          We bewaren je oefeningteksten of je ontgrendelsleutel niet op onze
+          servers. Je check-ins en je ontgrendeling blijven op je apparaat tot je
+          ze wist. Gumroad bewaart zijn eigen administratie van je aankoop.
         </p>
 
         <h2>Kinderen</h2>

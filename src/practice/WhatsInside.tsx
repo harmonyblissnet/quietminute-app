@@ -1,12 +1,14 @@
 import { useState } from "react";
-import { PRICE } from "./data";
+import { PRICE, GUMROAD_URL } from "./data";
 import { useT, T } from "../i18n/LanguageContext";
 import { saveAccess } from "./accessStorage";
 
 const items = ["prompt", "breathing", "release", "calendar"] as const;
 
 // Public Gumroad product URL for the "Buy once" button (safe in the browser).
-const gumroadUrl = import.meta.env.VITE_GUMROAD_PRODUCT_URL as string | undefined;
+// Falls back to the committed default so the button works with no env config.
+const gumroadUrl =
+  (import.meta.env.VITE_GUMROAD_PRODUCT_URL as string | undefined) || GUMROAD_URL;
 
 type Mode = "license" | "code" | null;
 type Status = "idle" | "checking" | "error";
@@ -91,19 +93,15 @@ export function WhatsInside({ onBack, onUnlocked }: { onBack: () => void; onUnlo
       <p className="wi-price">{PRICE}</p>
 
       {/* Option 1 — buy once via Gumroad, then reveal the license-key field. */}
-      {gumroadUrl ? (
-        <a
-          className="btn-primary"
-          href={gumroadUrl}
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => open("license")}
-        >
-          {t("wi.buy")}
-        </a>
-      ) : (
-        <button className="btn-primary" disabled>{t("wi.buy")}</button>
-      )}
+      <a
+        className="btn-primary"
+        href={gumroadUrl}
+        target="_blank"
+        rel="noreferrer"
+        onClick={() => open("license")}
+      >
+        {t("wi.buy")}
+      </a>
 
       {/* Two doorways: paste a purchased key, or enter a member code. */}
       <div className="unlock-links">
@@ -134,6 +132,7 @@ export function WhatsInside({ onBack, onUnlocked }: { onBack: () => void; onUnlo
               if (e.key === "Enter") void submit();
             }}
           />
+          {mode === "license" && <p className="wi-note">{t("wi.keyHelp")}</p>}
           <button
             className="btn-primary"
             onClick={() => void submit()}

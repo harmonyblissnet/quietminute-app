@@ -48,7 +48,10 @@ export function PrivacyStatement({ onBack }: { onBack: () => void }) {
         your payment securely — we receive confirmation of your purchase, not your
         card details. To open it, you enter your Gumroad license key, or a member
         access code from our Substack. That key or code is checked on our own
-        server and then remembered only on your device; we don't store it for you.
+        server when you activate, and re-checked now and then when you reopen while
+        online (so a refund or an ended membership can end access). It's remembered
+        only on your device; we don't store it for you. Nothing you write is ever
+        sent during this check.
       </p>
       <p>
         <strong>Running the site.</strong> The site is hosted by Vercel. As with
@@ -131,8 +134,11 @@ export function PrivacyStatement({ onBack }: { onBack: () => void }) {
           verkoper) en je betaling veilig verwerkt — wij ontvangen een bevestiging
           van je aankoop, niet je kaartgegevens. Om het te openen voer je je
           Gumroad-licentiesleutel in, of een ledencode van onze Substack. Die
-          sleutel of code wordt op onze eigen server gecontroleerd en daarna alleen
-          op jouw apparaat onthouden; wij bewaren 'm niet voor je.
+          sleutel of code wordt op onze eigen server gecontroleerd bij het
+          activeren, en af en toe opnieuw als je online terugkomt (zodat een
+          terugbetaling of beëindigd lidmaatschap de toegang kan stoppen). Hij
+          wordt alleen op jouw apparaat onthouden; wij bewaren 'm niet. Wat je
+          schrijft wordt bij deze controle nooit meegestuurd.
         </p>
         <p>
           <strong>De site draaiende houden.</strong> De site wordt gehost door

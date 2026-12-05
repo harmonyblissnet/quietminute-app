@@ -2,8 +2,9 @@
 // purchase of The Daily Practice, using Gumroad's License API. The product id
 // lives server-side; nothing secret reaches the browser.
 //
-// Set this in Vercel → Settings → Environment Variables (NOT prefixed VITE_):
-//   GUMROAD_PRODUCT_ID — Gumroad → your product → Advanced → "Product ID".
+// The product id is committed as a default below (it is not a secret), so this
+// works with no configuration. To override it, set GUMROAD_PRODUCT_ID in Vercel
+// → Settings → Environment Variables (NOT prefixed VITE_).
 //
 // The buyer gets their license key from Gumroad on purchase; they paste it into
 // the unlock screen, we verify it here, and the app then remembers the unlock on
@@ -16,11 +17,8 @@ export default async function handler(req: any, res: any) {
     return;
   }
 
-  const productId = process.env.GUMROAD_PRODUCT_ID;
-  if (!productId) {
-    res.status(503).json({ ok: false, error: "Purchases are not configured yet." });
-    return;
-  }
+  // Not a secret; the live product id is the default, overridable via env.
+  const productId = process.env.GUMROAD_PRODUCT_ID || "H9wVH-lMpLTCRaBtjh5BFQ==";
 
   const licenseKey = String(req.body?.licenseKey ?? "").trim();
   if (!licenseKey) {

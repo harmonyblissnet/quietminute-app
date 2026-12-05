@@ -14,8 +14,10 @@ account-based**: a buyer unlocks it with a **Gumroad** license key (verified
 server-side via the Gumroad license API in `api/gumroad-verify.ts`; Gumroad is a
 Merchant of Record, so it handles global VAT), or a **Substack** member enters an
 access code checked server-side against an env var (`api/access-code.ts`). A valid
-unlock is remembered on the device; a member is re-checked when the code changes.
-There is no sign-in on the paid path.
+unlock is remembered on the device and re-validated on load when online — so a
+refund, revoked license or rotated code ends access — while staying available
+offline. Go-live needs no configuration (the Gumroad product link and id ship as
+committed defaults). There is no sign-in on the paid path.
 
 A Supabase email sign-in (`src/auth/`, `src/lib/supabase.ts`) remains in the
 codebase but is **dormant** — not used by the free or the paid flow. Keep it only
@@ -106,11 +108,18 @@ Other modules (added as the app grows beyond a single file):
 
 ## Payments & access
 
-- The paid unlock is **device-based**, verified **server-side** (Gumroad license
-  API, or a Substack code compared to an env var) — never trust the client.
-- Public values (the Gumroad product URL) go in `VITE_*`; secrets
-  (`GUMROAD_PRODUCT_ID`, `SUBSTACK_ACCESS_CODE`) stay server-side in Vercel, never
-  in the client bundle. Never commit `.env.local`.
+- The paid unlock is **device-based**, verified **server-side** (`api/gumroad-verify.ts`
+  for a Gumroad license key, `api/access-code.ts` for a Substack code) — never
+  trust the client. The unlock is remembered on the device and re-validated on
+  load when online: `useUnlock` revokes only on an explicit 401 (refunded /
+  revoked / rotated) and keeps access on any network error, so it works offline.
+- Go-live needs **no configuration**: the Gumroad product link (`GUMROAD_URL` in
+  `data.ts`) and product id (default in `api/gumroad-verify.ts`) ship as committed
+  defaults. Optional overrides — `VITE_GUMROAD_PRODUCT_URL`, `GUMROAD_PRODUCT_ID`,
+  and `SUBSTACK_ACCESS_CODE` (enables the member-code doorway) — keep secrets
+  server-side in Vercel, never in the bundle. Never commit `.env.local`.
+- Only the license key or code is sent on verify — never reflections, check-ins
+  or calendar data.
 - The free practice must always work with no account, no email, and no network.
 - Supabase auth (`src/auth/`, `useAuth()`) is kept but **dormant**; don't wire new
   features to it without a decision to revive accounts.

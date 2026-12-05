@@ -6,9 +6,12 @@
 // works with no configuration. To override it, set GUMROAD_PRODUCT_ID in Vercel
 // → Settings → Environment Variables (NOT prefixed VITE_).
 //
-// The buyer gets their license key from Gumroad on purchase; they paste it into
-// the unlock screen, we verify it here, and the app then remembers the unlock on
-// their device.
+// Responses are deliberate: 200 = valid, 401 = DEFINITIVELY invalid/refunded/
+// disputed/chargebacked (the client may revoke), 503 = temporary verification
+// failure (Gumroad outage, rate limit, timeout, network, malformed body) — the
+// client keeps existing access on anything that is not a 401. See api/_gumroad.ts.
+
+import { verifyLicense, verdictToHttp } from "./_gumroad";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export default async function handler(req: any, res: any) {
@@ -26,38 +29,15 @@ export default async function handler(req: any, res: any) {
     return;
   }
 
-  try {
-    const r = await fetch("https://api.gumroad.com/v2/licenses/verify", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-        Accept: "application/json",
-      },
-      body: new URLSearchParams({
-        product_id: productId,
-        license_key: licenseKey,
-        // Don't inflate the activation count on every check.
-        increment_uses_count: "false",
-      }),
-    });
+  const verdict = await verifyLicense(licenseKey, productId);
+  const status = verdictToHttp(verdict);
 
-    const data = (await r.json().catch(() => null)) as any;
-
-    if (r.ok && data?.success === true && data?.purchase) {
-      const p = data.purchase;
-      // A refunded / disputed / chargebacked purchase no longer grants access.
-      if (p.refunded === true || p.chargebacked === true || p.disputed === true) {
-        res.status(401).json({ ok: false, error: "This purchase was refunded or disputed." });
-        return;
-      }
-      res.status(200).json({ ok: true });
-      return;
-    }
-
-    // Gumroad returns success:false (often HTTP 404) for an unknown key.
-    res.status(401).json({ ok: false, error: "That license key wasn't found." });
-  } catch (err) {
-    console.error("gumroad-verify error:", err);
-    res.status(502).json({ ok: false, error: "Couldn't reach Gumroad. Please try again." });
+  if (status === 200) {
+    res.status(200).json({ ok: true });
+  } else if (status === 401) {
+    res.status(401).json({ ok: false, error: "That license key wasn't found, or the purchase was refunded." });
+  } else {
+    // Temporary — do NOT let the client revoke; ask it to try again later.
+    res.status(503).json({ ok: false, error: "Couldn't verify right now. Please try again in a moment." });
   }
 }

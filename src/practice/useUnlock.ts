@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getAccess, clearAccess } from "./accessStorage";
+import { shouldRevoke } from "./entitlement";
 
 // Device-remembered unlock for The Daily Practice. We trust a stored record
 // immediately — so the practice opens instantly and keeps working offline — and
@@ -38,9 +39,10 @@ export function useUnlock() {
           body: JSON.stringify(body),
         });
         if (!active) return;
-        // 401 = no longer valid (refunded / revoked / rotated) → ask again.
-        // Anything else (200, 503 not configured, 5xx, offline) keeps access.
-        if (res.status === 401) {
+        // Revoke ONLY on a definitive 401 (invalid / refunded / revoked / rotated).
+        // A temporary failure (503, 5xx, rate limit) keeps access; an offline
+        // fetch throws and is handled by the catch below, also keeping access.
+        if (shouldRevoke(res.status)) {
           clearAccess();
           setUnlocked(false);
         }

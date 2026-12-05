@@ -11,7 +11,12 @@ export type BreathingPattern = {
 };
 export type Sound = { id: string; label: string; file: string | null };
 
-export const PRICE = "€14,99";
+export const PRICE = "€24,99";
+
+// Public Gumroad product link for the "Buy once" button (safe in the browser).
+// VITE_GUMROAD_PRODUCT_URL can override it; this default means no env config is
+// needed to go live.
+export const GUMROAD_URL = "https://naomietnel.gumroad.com/l/zhpnty";
 
 export const breathingPatterns: BreathingPattern[] = [
   {

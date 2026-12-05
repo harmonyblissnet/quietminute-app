@@ -1,12 +1,11 @@
 import { useState, useEffect } from "react";
 import { palette } from "./theme";
-import { AuthProvider, useAuth } from "./auth/AuthContext";
+import { AuthProvider } from "./auth/AuthContext";
 import { DailyPracticeRoot } from "./practice/DailyPracticeRoot";
-import { WaitlistModal } from "./practice/WaitlistModal";
-import { dailyPracticeLaunched } from "./practice/config";
 import { PrivacyStatement } from "./PrivacyStatement";
 import { CheckInRoot } from "./checkin/CheckInRoot";
 import { BreathingCircle } from "./components/BreathingCircle";
+import { AddToHomeScreen } from "./components/AddToHomeScreen";
 import { LanguageProvider, useT, T } from "./i18n/LanguageContext";
 import { LanguageSwitcher } from "./i18n/LanguageSwitcher";
 
@@ -70,6 +69,7 @@ const css = `
   .btn-primary { background: linear-gradient(135deg, ${palette.accentLight}, ${palette.accent}); color: #fff; border: none; border-radius: 40px; padding: 14px 40px; font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.08em; cursor: pointer; transition: all 0.25s; box-shadow: 0 4px 16px ${palette.accentGlow}; }
   .btn-primary:hover { background: linear-gradient(135deg, ${palette.accent}, ${palette.accentHover}); transform: translateY(-1px); }
   .btn-primary:disabled { background: ${palette.border}; box-shadow: none; cursor: default; transform: none; }
+  a.btn-primary { display: inline-block; text-decoration: none; text-align: center; }
   .btn-ghost { background: none; border: 1px solid ${palette.cardBorder}; border-radius: 40px; padding: 12px 32px; font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 300; color: ${palette.textMid}; cursor: pointer; transition: all 0.2s; }
   .btn-ghost:hover { border-color: ${palette.accentLight}; color: ${palette.accent}; }
   .btn-deeper { background: none; border: none; font-size: 12px; letter-spacing: 0.06em; color: ${palette.accentLight}; cursor: pointer; font-family: 'Jost', sans-serif; font-weight: 300; padding: 4px 0; transition: color 0.2s; text-decoration: underline; text-underline-offset: 3px; }
@@ -145,6 +145,10 @@ const css = `
   .wi-price { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: ${palette.textDark}; font-weight: 400; }
   .wi-free { font-size: 11px; color: ${palette.textLight}; font-style: italic; font-family: 'Cormorant Garamond', serif; }
   .wi-note { font-size: 13px; color: ${palette.textMid}; font-family: 'Cormorant Garamond', serif; font-style: italic; text-align: center; }
+  .unlock-links { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .unlock-dot { color: ${palette.border}; }
+  .unlock-box { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+  .unlock-box .modal-input { max-width: 300px; text-align: center; }
 
   .dash-prompt { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; line-height: 1.5; color: ${palette.textDark}; text-align: center; padding: 4px; }
   .dash-cards { display: flex; flex-direction: column; gap: 10px; width: 100%; }
@@ -168,7 +172,7 @@ const css = `
   .release-hint { font-size: 12px; color: ${palette.textLight}; font-style: italic; font-family: 'Cormorant Garamond', serif; text-align: center; }
   .release-hold { touch-action: none; user-select: none; -webkit-user-select: none; }
 
-  /* Pre-launch waitlist modal */
+  /* Modal + shared input styles (used by the check-in and the unlock inputs) */
   .modal-overlay { position: fixed; inset: 0; background: rgba(42, 28, 16, 0.4); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 50; animation: fadeIn 0.3s ease; }
   .modal { position: relative; background: ${palette.bgCard}; border-radius: 22px; box-shadow: 0 24px 70px rgba(42, 28, 16, 0.28); padding: 40px 26px 30px; width: 100%; max-width: 380px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; animation: fadeIn 0.4s ease; }
   .modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 22px; line-height: 1; color: ${palette.textLight}; cursor: pointer; transition: color 0.2s; }
@@ -187,6 +191,10 @@ const css = `
   .footer-links { display: block; margin-top: 10px; }
   .footer-links a { margin: 0 2px; }
   .footer-kvk { display: block; margin-top: 8px; }
+  .a2hs { margin-top: 12px; }
+  .a2hs-toggle { background: none; border: none; font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: ${palette.textLight}; cursor: pointer; padding: 2px 0; transition: color 0.2s; }
+  .a2hs-toggle:hover { color: ${palette.accent}; }
+  .a2hs-steps { margin-top: 8px; font-size: 11px; line-height: 1.7; color: ${palette.textLight}; font-style: italic; font-family: 'Cormorant Garamond', serif; text-transform: none; letter-spacing: 0; }
 
   /* Daily check-in */
   .checkin { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; max-width: 380px; animation: fadeIn 0.5s ease; }
@@ -392,7 +400,6 @@ const modes = [
 ];
 
 function QuietMinuteTool({ onEnterPremium, onCheckIn }: { onEnterPremium: () => void; onCheckIn: () => void }) {
-  const { configured } = useAuth();
   const { t } = useT();
   const [selected, setSelected] = useState<string | null>(null);
   const goHome = () => setSelected(null);
@@ -420,15 +427,13 @@ function QuietMinuteTool({ onEnterPremium, onCheckIn }: { onEnterPremium: () => 
               </button>
             ))}
           </div>
-          {(configured || !dailyPracticeLaunched) && (
-            <div className="enter-premium">
-              <div className="gold-line" />
-              <button className="enter-premium-link" onClick={onEnterPremium}>
-                {t("enter.link")}
-              </button>
-              <span className="enter-premium-note">{t("enter.note")}</span>
-            </div>
-          )}
+          <div className="enter-premium">
+            <div className="gold-line" />
+            <button className="enter-premium-link" onClick={onEnterPremium}>
+              {t("enter.link")}
+            </button>
+            <span className="enter-premium-note">{t("enter.note")}</span>
+          </div>
         </div>
       )}
       {selected === "no-space" && <NoSpaceFlow onBack={goHome} />}
@@ -442,7 +447,6 @@ function QuietMinuteTool({ onEnterPremium, onCheckIn }: { onEnterPremium: () => 
 function AppShell() {
   const { t } = useT();
   const [view, setView] = useState<"home" | "premium" | "checkin">("home");
-  const [showWaitlist, setShowWaitlist] = useState(false);
   const [hash, setHash] = useState(window.location.hash);
 
   // A tiny hash route so the privacy page has a shareable URL (/#privacy).
@@ -453,12 +457,7 @@ function AppShell() {
   }, []);
   const showPrivacy = hash === "#privacy";
 
-  // Before launch, the entry point opens the waitlist popup; once
-  // VITE_DAILY_PRACTICE_LAUNCHED is "true", it opens the real members area.
-  const enterPremium = () => {
-    if (dailyPracticeLaunched) setView("premium");
-    else setShowWaitlist(true);
-  };
+  const enterPremium = () => setView("premium");
 
   return (
     <>
@@ -488,9 +487,9 @@ function AppShell() {
             <a href="mailto:hello@naomietnel.com">{t("footer.contact")}</a>
           </span>
           <span className="footer-kvk">KvK 42083997</span>
+          <AddToHomeScreen />
         </footer>
       </div>
-      {showWaitlist && <WaitlistModal onClose={() => setShowWaitlist(false)} />}
     </>
   );
 }

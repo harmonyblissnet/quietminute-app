@@ -7,17 +7,21 @@ Guidance for Claude Code when working on **The Quiet Minute**.
 A gentle React mindfulness app. The user picks a "mode" on the home screen and
 is guided through a short flow that ends in a moment called *The Return*.
 
-It is evolving into a **freemium** product: the core practice stays free and
-open to everyone with **no account**, while an optional **members area** sits
-behind sign-in. Accounts use **Supabase** (Phase 1, done). The paid layer —
-**The Daily Practice**, a one-time unlock — is Phase 2: the full experience is
-built (`src/practice/`), and the **Lemon Squeezy** payment + entitlement wiring
-is the remaining piece (Lemon Squeezy is a Merchant of Record, so it handles
-global VAT). A monthly subscription can later reuse the same entitlement.
+It is a **freemium** product: the core practice stays free and open to everyone
+with **no account and no email**. The paid layer — **The Daily Practice**, a
+one-time unlock — lives in `src/practice/`. Access is **device-based, not
+account-based**: a buyer unlocks it with a **Gumroad** license key (verified
+server-side via the Gumroad license API in `api/gumroad-verify.ts`; Gumroad is a
+Merchant of Record, so it handles global VAT), or a **Substack** member enters an
+access code checked server-side against an env var (`api/access-code.ts`). A valid
+unlock is remembered on the device and re-validated on load when online — so a
+refund, revoked license or rotated code ends access — while staying available
+offline. Go-live needs no configuration (the Gumroad product link and id ship as
+committed defaults). There is no sign-in on the paid path.
 
-Before launch, the entry point shows a **waitlist popup** (`WaitlistModal` →
-MailerLite via `api/waitlist.ts`); set `VITE_DAILY_PRACTICE_LAUNCHED=true` to
-reveal the real members flow.
+A Supabase email sign-in (`src/auth/`, `src/lib/supabase.ts`) remains in the
+codebase but is **dormant** — not used by the free or the paid flow. Keep it only
+for a possible future accounts feature.
 
 ## Commands
 
@@ -28,10 +32,10 @@ npm run build      # tsc -b (typecheck) + vite build → dist/
 npm run preview    # serve the production build
 ```
 
-**Environment:** copy `.env.example` to `.env.local` and fill in
-`VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to enable accounts. Without
-them the app runs fine as the free, account-less experience (the members entry
-point simply stays hidden). The build never needs them.
+**Environment:** the app runs with **no env vars** as the free, account-less
+experience. For the paid unlock, set `VITE_GUMROAD_PRODUCT_URL` (the public "Buy
+once" link) and, server-side in Vercel, `GUMROAD_PRODUCT_ID` and
+`SUBSTACK_ACCESS_CODE`. See `.env.example`. The build never needs any of them.
 
 **Validation:** there is no linter or test suite. After any change, run
 `npm run build` — it runs the full TypeScript typecheck and then bundles, so a
@@ -54,8 +58,8 @@ The free experience still lives almost entirely in `src/App.tsx`, top to bottom:
    machine reusing `BreathingCircle` / `FinalActions`.
 4. **`modes`** — the home-screen cards: `{ id, icon, label, subtitle }`.
 5. **`QuietMinuteTool`** — holds `selected` mode state; shows the home grid (the
-   free flows) plus, when accounts are configured, the link into the members
-   area.
+   free flows) plus the link into the members area (always shown; it opens the
+   unlock screen).
 6. **`App`** — wraps everything in `<AuthProvider>`, injects `css`, renders the
    header, switches between the free tool and `PremiumArea`, and the footer.
 
@@ -71,17 +75,17 @@ Other modules (added as the app grows beyond a single file):
 - **`src/auth/AuthScreen.tsx`** — the sign-in / create-account UI (magic link
   **and** email + password), styled with co-located CSS that reuses global
   classes like `.btn-primary`.
-- **`src/practice/`** — **The Daily Practice**, the paid members layer.
-  `DailyPracticeRoot` gates it (signed out → `AuthScreen`; no entitlement →
-  `WhatsInside` offer; entitled → the practice). `useDailyAccess` reads the
-  account's entitlement from Supabase — access is granted only server-side by
-  the Lemon Squeezy webhook, never the client. Screens: `Dashboard` (day-rotating
-  reflection prompt + cards + one-time upsell), `BreathingSession` (pattern/
-  sound/duration → animated circle + Web Audio tones), `TheRelease`
-  (hold-to-release), `SilentCalendar`. `data.ts` holds the copy/patterns;
-  `practiceStorage.ts` keeps the local calendar marks (non-sensitive UX state).
-- **`supabase/entitlements.sql`** — the `entitlements` table + RLS to run once
-  in Supabase. **`public/audio/`** — drop-in ambient MP3s (optional).
+- **`src/practice/`** — **The Daily Practice**, the paid layer. `DailyPracticeRoot`
+  gates it on a **device unlock** (`useUnlock` + `accessStorage.ts`): not unlocked
+  → `WhatsInside` (the unlock screen: Buy once via Gumroad + license-key entry, or
+  a Substack member code) → unlocked → a one-time welcome → the practice. The key
+  or code is verified server-side (`api/gumroad-verify.ts`, `api/access-code.ts`)
+  and then remembered on the device. Screens: `Dashboard` (day-rotating reflection
+  prompt + cards + one-time upsell), `BreathingSession` (pattern/sound/duration →
+  animated circle + Web Audio tones), `TheRelease` (hold-to-release),
+  `SilentCalendar`. `data.ts` holds the copy/patterns; `practiceStorage.ts` keeps
+  the local calendar marks and welcome flag (non-sensitive UX state).
+- **`public/audio/`** — drop-in ambient MP3s (optional).
 - **`src/checkin/`** — the free **daily check-in** (a small Return): onboarding,
   the check-in form (moods max 2 / free-text feeling / energy / note), a local
   rule-based `insight.ts`, the 7 witnessing dots, history + clear data, and a
@@ -102,14 +106,23 @@ Other modules (added as the app grows beyond a single file):
 4. Add any new styles as classes in the `css` string, using `palette` tokens
    (imported from `./theme`).
 
-## Auth & accounts
+## Payments & access
 
-- Auth is **optional and additive** — the free practice must always work with no
-  account and no network. Gate only members content behind `useAuth()`.
-- Read state via `useAuth()`; never touch the Supabase client directly from UI.
-- The anon key is public by design; keep it in `VITE_*` env vars, never commit
-  `.env.local`. Anything secret (Stripe keys, webhooks) belongs server-side in a
-  later phase, never in the client bundle.
+- The paid unlock is **device-based**, verified **server-side** (`api/gumroad-verify.ts`
+  for a Gumroad license key, `api/access-code.ts` for a Substack code) — never
+  trust the client. The unlock is remembered on the device and re-validated on
+  load when online: `useUnlock` revokes only on an explicit 401 (refunded /
+  revoked / rotated) and keeps access on any network error, so it works offline.
+- Go-live needs **no configuration**: the Gumroad product link (`GUMROAD_URL` in
+  `data.ts`) and product id (default in `api/gumroad-verify.ts`) ship as committed
+  defaults. Optional overrides — `VITE_GUMROAD_PRODUCT_URL`, `GUMROAD_PRODUCT_ID`,
+  and `SUBSTACK_ACCESS_CODE` (enables the member-code doorway) — keep secrets
+  server-side in Vercel, never in the bundle. Never commit `.env.local`.
+- Only the license key or code is sent on verify — never reflections, check-ins
+  or calendar data.
+- The free practice must always work with no account, no email, and no network.
+- Supabase auth (`src/auth/`, `useAuth()`) is kept but **dormant**; don't wire new
+  features to it without a decision to revive accounts.
 
 ## Voice & design
 
@@ -128,8 +141,10 @@ Three strictly separate worlds:
   **including never sent to Supabase or any database**. The "never saved"
   promise in the flow UI is absolute. Do not add storage, analytics, or network
   calls for user-entered flow text.
-- **Account data** — Supabase stores only what auth needs (email, and later
-  subscription status). That is the *only* thing that may leave the browser.
+- **Unlock data** — unlocking the paid layer sends a Gumroad license key or a
+  Substack code to our own serverless function for a one-time check; it is then
+  remembered only on the device, never stored on our servers and never tied to an
+  account. (Gumroad keeps its own record of the purchase.)
 - **Check-in data** — the daily check-in (`src/checkin/`) is deliberately saved,
   but **only in localStorage on the device**: never sent anywhere, no account,
   no network, cleared anytime. Its rule-based insights are computed locally. This

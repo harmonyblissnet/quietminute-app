@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
-import { useAuth } from "../auth/AuthContext";
-import { AuthScreen } from "../auth/AuthScreen";
 import { useT, T } from "../i18n/LanguageContext";
-import { useDailyAccess } from "./useDailyAccess";
+import { useUnlock } from "./useUnlock";
 import { WhatsInside } from "./WhatsInside";
 import { Dashboard } from "./Dashboard";
 import { BreathingSession } from "./BreathingSession";
@@ -29,46 +27,17 @@ function WelcomeMoment({ onDone }: { onDone: () => void }) {
   );
 }
 
-// The gated entry point for The Daily Practice. Decides, in order:
-//   accounts off → gentle note · loading → wait · signed out → sign in ·
-//   no entitlement → What's Inside · entitled → welcome (once) → the practice.
+// The entry point for The Daily Practice. No account needed: access is a one-time
+// Gumroad purchase (verified server-side) or a Substack member code, remembered
+// on this device. Not unlocked → the unlock screen · unlocked → a one-time
+// welcome → the practice.
 export function DailyPracticeRoot({ onExit }: { onExit: () => void }) {
-  const { configured, loading: authLoading, user } = useAuth();
-  const { hasAccess, loading: accessLoading } = useDailyAccess();
-  const { t } = useT();
+  const { unlocked, setUnlocked } = useUnlock();
   const [screen, setScreen] = useState<Screen>("dashboard");
   const [welcomed, setWelcomed] = useState(isWelcomed);
 
-  if (!configured) {
-    return (
-      <div className="flow">
-        <p className="flow-eyebrow">The Daily Practice</p>
-        <h2 className="flow-title"><T k="gate.title" /></h2>
-        <p className="flow-body"><T k="gate.body" /></p>
-        <button className="btn-back" onClick={onExit}>{t("common.back")}</button>
-      </div>
-    );
-  }
-
-  if (authLoading || accessLoading) {
-    return (
-      <div className="flow">
-        <p className="flow-body">{t("gate.loading")}</p>
-      </div>
-    );
-  }
-
-  if (!user) {
-    return (
-      <div className="flow">
-        <AuthScreen />
-        <button className="btn-back" onClick={onExit}>{t("common.backFree")}</button>
-      </div>
-    );
-  }
-
-  if (!hasAccess) {
-    return <WhatsInside onBack={onExit} />;
+  if (!unlocked) {
+    return <WhatsInside onBack={onExit} onUnlocked={() => setUnlocked(true)} />;
   }
 
   if (!welcomed) {

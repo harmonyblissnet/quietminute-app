@@ -37,9 +37,9 @@ experience. For the paid unlock, set `VITE_GUMROAD_PRODUCT_URL` (the public "Buy
 once" link) and, server-side in Vercel, `GUMROAD_PRODUCT_ID` and
 `SUBSTACK_ACCESS_CODE`. See `.env.example`. The build never needs any of them.
 
-**Validation:** there is no linter or test suite. After any change, run
-`npm run build` — it runs the full TypeScript typecheck and then bundles, so a
-clean build is the bar for "it works."
+**Validation:** run `npm test` (Node's built-in runner over `tests/*.test.ts`,
+no extra dependencies) and `npm run build` (full TypeScript typecheck + bundle).
+Green tests and a clean build are the bar for "it works." There is no linter.
 
 ## Architecture
 
@@ -111,8 +111,13 @@ Other modules (added as the app grows beyond a single file):
 - The paid unlock is **device-based**, verified **server-side** (`api/gumroad-verify.ts`
   for a Gumroad license key, `api/access-code.ts` for a Substack code) — never
   trust the client. The unlock is remembered on the device and re-validated on
-  load when online: `useUnlock` revokes only on an explicit 401 (refunded /
-  revoked / rotated) and keeps access on any network error, so it works offline.
+  load when online: `useUnlock` revokes only on an explicit 401 and keeps access
+  on anything else, so it works offline. The revoke rule is `shouldRevoke` in
+  `src/practice/entitlement.ts`. `api/gumroad-verify.ts` (logic + tests in
+  `api/_gumroad.ts`) returns 401 **only** on a definitive Gumroad verdict
+  (invalid / refunded / disputed / chargebacked) and 503 for any temporary
+  failure (5xx, rate limit, timeout, malformed body), so an outage never revokes
+  a paying customer.
 - Go-live needs **no configuration**: the Gumroad product link (`GUMROAD_URL` in
   `data.ts`) and product id (default in `api/gumroad-verify.ts`) ship as committed
   defaults. Optional overrides — `VITE_GUMROAD_PRODUCT_URL`, `GUMROAD_PRODUCT_ID`,

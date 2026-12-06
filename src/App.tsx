@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { palette } from "./theme";
 import { AuthProvider } from "./auth/AuthContext";
 import { DailyPracticeRoot } from "./practice/DailyPracticeRoot";
-import { PreviewAccess } from "./practice/PreviewAccess";
 import { PrivacyStatement } from "./PrivacyStatement";
 import { CheckInRoot } from "./checkin/CheckInRoot";
 import { BreathingCircle } from "./components/BreathingCircle";
@@ -465,7 +464,6 @@ function AppShell() {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
   const showPrivacy = hash === "#privacy";
-  const showPreview = hash === "#preview"; // hidden route; server-gated, preview-only
 
   const enterPremium = () => setView("premium");
 
@@ -481,11 +479,6 @@ function AppShell() {
         </header>
         {showPrivacy ? (
           <PrivacyStatement onBack={() => { window.location.hash = ""; }} />
-        ) : showPreview ? (
-          <PreviewAccess
-            onUnlocked={() => { window.location.hash = ""; setView("premium"); }}
-            onBack={() => { window.location.hash = ""; }}
-          />
         ) : view === "home" ? (
           <QuietMinuteTool onEnterPremium={enterPremium} onCheckIn={() => setView("checkin")} />
         ) : view === "checkin" ? (

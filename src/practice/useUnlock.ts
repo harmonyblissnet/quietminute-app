@@ -32,9 +32,6 @@ export function useUnlock() {
     if (rec.method === "gumroad") {
       endpoint = "/api/gumroad-verify";
       body = { licenseKey: rec.key };
-    } else if (rec.method === "preview") {
-      endpoint = "/api/preview-access";
-      body = { code: rec.code };
     } else {
       endpoint = "/api/access-code";
       body = { code: rec.code };

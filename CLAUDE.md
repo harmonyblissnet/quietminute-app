@@ -125,19 +125,12 @@ Other modules (added as the app grows beyond a single file):
   server-side in Vercel, never in the bundle. Never commit `.env.local`.
 - Only the license key or code is sent on verify — never reflections, check-ins
   or calendar data.
-- A **preview-only** unlock (`#preview` route → `api/preview-access.ts`, logic in
-  `api/_preview.mjs`) lets you test The Daily Practice without a purchase. It is
-  gated on `VERCEL_ENV` and can **never** grant access in production (it returns
-  401 there, which also revokes any preview unlock). The code defaults to a
-  committed value (safe, since it is inert in production), overridable with
-  `PREVIEW_ACCESS_CODE`. It is a testing aid — remove it before the production
-  merge if a pristine production is preferred.
 - **Serverless import rule:** the app is `type: module`, so `api/` functions run as
   ESM. Shared helpers are plain-JS **`.mjs`** imported with their explicit
-  extension (`./_body.mjs`, `./_gumroad.mjs`, `./_preview.mjs`). Do NOT use
-  extensionless or `.ts` relative imports in `api/` — ESM can't resolve them at
-  runtime and the function crashes on Vercel with `FUNCTION_INVOCATION_FAILED`.
-  The tests import the same `.mjs` files, so what's tested is what's deployed.
+  extension (`./_body.mjs`, `./_gumroad.mjs`). Do NOT use extensionless or `.ts`
+  relative imports in `api/` — ESM can't resolve them at runtime and the function
+  crashes on Vercel with `FUNCTION_INVOCATION_FAILED`. The tests import the same
+  `.mjs` files, so what's tested is what's deployed.
 - The free practice must always work with no account, no email, and no network.
 - Supabase auth (`src/auth/`, `useAuth()`) is kept but **dormant**; don't wire new
   features to it without a decision to revive accounts.

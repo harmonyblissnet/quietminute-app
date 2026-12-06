@@ -33,11 +33,17 @@ export function PreviewAccess({
         onUnlocked();
         return;
       }
-      const data = (await res.json().catch(() => null)) as { error?: string } | null;
-      setError(data?.error ?? "That didn't work.");
+      const data = (await res.json().catch(() => null)) as
+        | { error?: string; env?: string; gotCode?: boolean; detail?: string }
+        | null;
+      const bits = [`(${res.status})`, data?.error ?? "That didn't work."];
+      if (data?.env) bits.push(`· env: ${data.env}`);
+      if (typeof data?.gotCode === "boolean") bits.push(`· code received: ${data.gotCode}`);
+      if (data?.detail) bits.push(`· ${data.detail}`);
+      setError(bits.join(" "));
       setStatus("error");
     } catch {
-      setError("Couldn't reach the server. Please try again.");
+      setError("Couldn't reach the server (network or blocked request). Please try again.");
       setStatus("error");
     }
   }

@@ -12,6 +12,7 @@
 // client keeps existing access on anything that is not a 401. See api/_gumroad.ts.
 
 import { verifyLicense, verdictToHttp } from "./_gumroad";
+import { readJsonBody } from "./_body";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export default async function handler(req: any, res: any) {
@@ -23,7 +24,8 @@ export default async function handler(req: any, res: any) {
   // Not a secret; the live product id is the default, overridable via env.
   const productId = process.env.GUMROAD_PRODUCT_ID || "H9wVH-lMpLTCRaBtjh5BFQ==";
 
-  const licenseKey = String(req.body?.licenseKey ?? "").trim();
+  const body = await readJsonBody(req);
+  const licenseKey = String(body.licenseKey ?? "").trim();
   if (!licenseKey) {
     res.status(400).json({ ok: false, error: "Please enter your license key." });
     return;

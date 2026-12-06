@@ -114,7 +114,7 @@ Other modules (added as the app grows beyond a single file):
   load when online: `useUnlock` revokes only on an explicit 401 and keeps access
   on anything else, so it works offline. The revoke rule is `shouldRevoke` in
   `src/practice/entitlement.ts`. `api/gumroad-verify.ts` (logic + tests in
-  `api/_gumroad.ts`) returns 401 **only** on a definitive Gumroad verdict
+  `api/_gumroad.mjs`) returns 401 **only** on a definitive Gumroad verdict
   (invalid / refunded / disputed / chargebacked) and 503 for any temporary
   failure (5xx, rate limit, timeout, malformed body), so an outage never revokes
   a paying customer.
@@ -125,6 +125,12 @@ Other modules (added as the app grows beyond a single file):
   server-side in Vercel, never in the bundle. Never commit `.env.local`.
 - Only the license key or code is sent on verify — never reflections, check-ins
   or calendar data.
+- **Serverless import rule:** the app is `type: module`, so `api/` functions run as
+  ESM. Shared helpers are plain-JS **`.mjs`** imported with their explicit
+  extension (`./_body.mjs`, `./_gumroad.mjs`). Do NOT use extensionless or `.ts`
+  relative imports in `api/` — ESM can't resolve them at runtime and the function
+  crashes on Vercel with `FUNCTION_INVOCATION_FAILED`. The tests import the same
+  `.mjs` files, so what's tested is what's deployed.
 - The free practice must always work with no account, no email, and no network.
 - Supabase auth (`src/auth/`, `useAuth()`) is kept but **dormant**; don't wire new
   features to it without a decision to revive accounts.

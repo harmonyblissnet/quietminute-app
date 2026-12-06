@@ -3,9 +3,13 @@ import { palette } from "../theme";
 import { breathingPatterns, sounds, durations } from "./data";
 import type { BreathingPattern, Sound, BreathPhase } from "./data";
 import { useT } from "../i18n/LanguageContext";
+import { SoundCredits } from "./SoundCredits";
 
 const BIG = 150;
 const SMALL = 74;
+const AMBIENT_LEVEL = 0.22; // gentle, under the breathing tones
+const FADE_IN_S = 3;
+const FADE_OUT_S = 1.2;
 const PHASE_KEY: Record<BreathPhase, string> = {
   inhale: "breath.in",
   hold: "breath.hold",
@@ -21,9 +25,15 @@ function getAudioContext(): AudioContext | null {
 }
 
 // The running session: animates the circle on the pattern's rhythm, plays a soft
-// synthesised tone on each in/out breath, and loops the chosen ambient sound
-// (when its MP3 is present). All audio is best-effort — a missing file or a
-// browser that blocks audio simply means silence, never a broken session.
+// synthesised tone on each in/out breath, and loops the chosen ambient sound.
+//
+// The ambient track streams from an <audio loop> element routed through a Web
+// Audio GainNode. Routing through a gain node (rather than the element's own
+// `volume`) is what lets us set a gentle level and fade in/out on iOS Safari,
+// where HTMLMediaElement.volume is read-only. The MP3s are authored with loop
+// crossfades, so the `loop` attribute gives a smooth, continuous bed for the
+// whole session, regardless of the chosen duration. All audio is best-effort — a
+// missing file or a browser that blocks audio simply means silence.
 // (The per-phase guidance line is kept in English for now, like the prompts.)
 function Session({
   pattern,
@@ -47,31 +57,58 @@ function Session({
   const elapsedRef = useRef(0);
   const ctxRef = useRef<AudioContext | null>(null);
   const ambientRef = useRef<HTMLAudioElement | null>(null);
+  const ambientGainRef = useRef<GainNode | null>(null);
+  const ambientSrcRef = useRef<MediaElementAudioSourceNode | null>(null);
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
 
   useEffect(() => {
     const total = minutes * 60;
-    ctxRef.current = getAudioContext();
-    if (sound.file && ambientRef.current) {
-      ambientRef.current.volume = 0.22;
-      void ambientRef.current.play().catch(() => {});
+    const ctx = getAudioContext();
+    ctxRef.current = ctx;
+    if (ctx && ctx.state === "suspended") void ctx.resume().catch(() => {});
+
+    // Ambient loop, routed through a GainNode so level + fades work on iOS.
+    const audioEl = ambientRef.current;
+    if (ctx && sound.file && audioEl) {
+      try {
+        audioEl.loop = true;
+        if (!ambientSrcRef.current) {
+          ambientSrcRef.current = ctx.createMediaElementSource(audioEl);
+        }
+        const gain = ctx.createGain();
+        const t0 = ctx.currentTime;
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(AMBIENT_LEVEL, t0 + FADE_IN_S); // gentle fade-in
+        ambientSrcRef.current.connect(gain).connect(ctx.destination);
+        ambientGainRef.current = gain;
+        void audioEl.play().catch(() => {});
+      } catch {
+        // Fallback for browsers without MediaElementSource: plain playback.
+        try {
+          audioEl.loop = true;
+          audioEl.volume = AMBIENT_LEVEL;
+          void audioEl.play().catch(() => {});
+        } catch {
+          // never let audio break the session
+        }
+      }
     }
 
     function tone(kind: "in" | "out") {
-      const ctx = ctxRef.current;
-      if (!ctx) return;
+      const c = ctxRef.current;
+      if (!c) return;
       try {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
+        const osc = c.createOscillator();
+        const gain = c.createGain();
         osc.type = "sine";
         osc.frequency.value = kind === "in" ? 392 : 294;
-        const t0 = ctx.currentTime;
+        const t0 = c.currentTime;
         gain.gain.setValueAtTime(0.0001, t0);
         gain.gain.exponentialRampToValueAtTime(0.1, t0 + 0.4);
         gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.7);
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(c.destination);
         osc.start(t0);
         osc.stop(t0 + 1.8);
       } catch {
@@ -105,8 +142,51 @@ function Session({
 
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
-      if (ambientRef.current) ambientRef.current.pause();
-      if (ctxRef.current) void ctxRef.current.close().catch(() => {});
+      const c = ctxRef.current;
+      const el = ambientRef.current;
+      const gain = ambientGainRef.current;
+      // Gentle fade-out, then stop — avoids a click and any overlap into a next
+      // session; the context is closed once the fade has finished.
+      if (c && gain) {
+        try {
+          const now = c.currentTime;
+          gain.gain.cancelScheduledValues(now);
+          gain.gain.setValueAtTime(Math.max(gain.gain.value, 0.0001), now);
+          gain.gain.linearRampToValueAtTime(0.0001, now + FADE_OUT_S);
+        } catch {
+          // ignore
+        }
+        window.setTimeout(() => {
+          try {
+            if (el) {
+              el.pause();
+              el.currentTime = 0;
+            }
+          } catch {
+            // ignore
+          }
+        }, (FADE_OUT_S + 0.1) * 1000);
+        window.setTimeout(() => {
+          try {
+            void c.close();
+          } catch {
+            // ignore
+          }
+        }, (FADE_OUT_S + 0.2) * 1000);
+      } else {
+        try {
+          el?.pause();
+        } catch {
+          // ignore
+        }
+        try {
+          void c?.close();
+        } catch {
+          // ignore
+        }
+      }
+      ctxRef.current = null;
+      ambientGainRef.current = null;
     };
   }, [pattern, sound, minutes]);
 
@@ -131,7 +211,7 @@ function Session({
       </div>
       <p className="breath-guide">{guide}</p>
       <button className="btn-back" onClick={onStop}>{t("bs.end")}</button>
-      {sound.file && <audio ref={ambientRef} src={sound.file} loop preload="none" />}
+      {sound.file && <audio ref={ambientRef} src={sound.file} loop preload="auto" />}
     </div>
   );
 }
@@ -223,6 +303,7 @@ export function BreathingSession({ onBack }: { onBack: () => void }) {
               </button>
             ))}
           </div>
+          <SoundCredits />
         </>
       )}
 

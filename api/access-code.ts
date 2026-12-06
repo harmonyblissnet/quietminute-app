@@ -7,8 +7,10 @@
 // Rotate the code anytime: devices holding the old one re-validate here, get a
 // 401, and are simply asked for the new code.
 
+import { readJsonBody } from "./_body.mjs";
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
-export default function handler(req: any, res: any) {
+export default async function handler(req: any, res: any) {
   if (req.method !== "POST") {
     res.status(405).json({ error: "Method not allowed" });
     return;
@@ -20,7 +22,8 @@ export default function handler(req: any, res: any) {
     return;
   }
 
-  const code = String(req.body?.code ?? "").trim();
+  const body = await readJsonBody(req);
+  const code = String(body.code ?? "").trim();
   if (code && equals(code.toLowerCase(), expected.toLowerCase())) {
     res.status(200).json({ ok: true });
     return;

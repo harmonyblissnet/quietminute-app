@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "node --test tests/gumroad.test.ts tests/entitlement.test.ts"
+    "test": "node --test tests/gumroad.test.ts tests/entitlement.test.ts tests/body.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.108.1",

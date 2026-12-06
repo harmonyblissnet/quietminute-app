@@ -75,7 +75,7 @@ export function TheRelease({
       {step === "write" && (
         <>
           <p className="practice-eyebrow">The Release</p>
-          <p className="wi-body" style={{ fontStyle: "italic", fontFamily: "'Cormorant Garamond', serif" }}>
+          <p className="wi-body" style={{ fontStyle: "italic", fontFamily: "'Cormorant Garamond', Georgia, 'Times New Roman', serif" }}>
             {t("tr.prompt")}
           </p>
           <textarea

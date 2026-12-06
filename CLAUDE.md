@@ -135,6 +135,38 @@ Other modules (added as the app grows beyond a single file):
 - Supabase auth (`src/auth/`, `useAuth()`) is kept but **dormant**; don't wire new
   features to it without a decision to revive accounts.
 
+## PWA & offline
+
+- Installable PWA via **`vite-plugin-pwa`** (Workbox `generateSW`). Config is in
+  **`pwa.config.ts`** (manifest + workbox), imported by `vite.config.ts` and the
+  tests. Manifest: name "The Quiet Minute", short_name "Quiet Minute", `standalone`,
+  colours = `palette.bg`. Icons live in **`public/icons/`** (192/512 `any` +
+  `maskable`), plus `public/apple-touch-icon.png` and `public/favicon*`; Apple +
+  theme-color meta are in `index.html`.
+- The service worker **precaches the app shell** (JS/CSS/HTML/icons/manifest — the
+  bundle holds all five languages and all UI) and **runtime-caches** Google Fonts
+  (CacheFirst) and the ambient **audio** (CacheFirst + `rangeRequests` for iOS). It
+  **never** caches `/api` (verification is always network-only) via
+  `navigateFallbackDenylist` + no `/api` runtime rule (asserted in
+  `tests/pwa.test.ts`). MP3s are runtime-cached, not precached.
+- Updates: `registerType: 'prompt'` + `skipWaiting: false` — a new SW **waits** and
+  the user refreshes via the discreet note, so active sessions / unsaved reflections
+  are never interrupted and versions never mix.
+- **`src/pwa/PwaStatus.tsx`** registers the SW (`virtual:pwa-register/react`) and
+  shows two discreet, translated notes (`pwa.*`). "ready to use offline" appears
+  only when the SW actually **controls** the page AND all four MP3s are present in
+  the Cache Storage as **complete 200** responses (a bare fetch, or a partial 206,
+  doesn't count — it size-verifies each against Content-Length); it warms them
+  (skipped on data-saver), is re-checked every load (repairing an evicted/partial
+  file) and shows only on the transition to ready, never a persisted/stale claim.
+  "a new version is ready → refresh" never auto-reloads; dismissing it is
+  session-only (the hook re-prompts on the next load). Offline font fallback uses
+  Georgia (serif) / system-ui (sans) until the Google Fonts are cached.
+- Offline paid access is preserved by `useUnlock` (trusts the local record; an
+  offline re-verify throws and keeps access; revoke only on an explicit 401). New
+  activations/restores still require the network. Service-worker cache cleanup only
+  touches Workbox caches — never localStorage (check-ins, unlock, language).
+
 ## Voice & design
 
 The copy is the product. Keep it: second person, calm, unhurried, lowercase

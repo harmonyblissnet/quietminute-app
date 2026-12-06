@@ -10,19 +10,19 @@ const authCss = `
   .auth { width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 22px; animation: fadeIn 0.5s ease; }
   .auth-head { text-align: center; }
   .auth-tabs { display: flex; gap: 4px; background: ${palette.bgCard}; border: 1px solid ${palette.border}; border-radius: 40px; padding: 4px; }
-  .auth-tab { border: none; background: none; padding: 9px 22px; border-radius: 40px; font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.05em; color: ${palette.textLight}; cursor: pointer; transition: all 0.2s; }
+  .auth-tab { border: none; background: none; padding: 9px 22px; border-radius: 40px; font-family: 'Jost', -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 12px; letter-spacing: 0.05em; color: ${palette.textLight}; cursor: pointer; transition: all 0.2s; }
   .auth-tab.is-active { background: #fff; color: ${palette.accent}; box-shadow: 0 2px 8px ${palette.accentGlow}; }
   .auth-form { display: flex; flex-direction: column; gap: 12px; width: 100%; }
-  .auth-input { width: 100%; background: #fff; border: 1px solid ${palette.border}; border-radius: 14px; color: ${palette.textDark}; font-size: 15px; font-family: 'Jost', sans-serif; font-weight: 300; padding: 14px 16px; outline: none; transition: border-color 0.25s, box-shadow 0.25s; }
+  .auth-input { width: 100%; background: #fff; border: 1px solid ${palette.border}; border-radius: 14px; color: ${palette.textDark}; font-size: 15px; font-family: 'Jost', -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 300; padding: 14px 16px; outline: none; transition: border-color 0.25s, box-shadow 0.25s; }
   .auth-input:focus { border-color: ${palette.accentLight}; box-shadow: 0 0 0 3px ${palette.accentSoft}44; }
   .auth-input::placeholder { color: ${palette.accentSoft}; }
   .auth-switch { font-size: 12px; color: ${palette.textLight}; text-align: center; font-weight: 300; }
-  .auth-switch button { background: none; border: none; color: ${palette.accentLight}; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
+  .auth-switch button { background: none; border: none; color: ${palette.accentLight}; cursor: pointer; font-family: 'Jost', -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
   .auth-switch button:hover { color: ${palette.accent}; }
-  .auth-notice { font-size: 13.5px; line-height: 1.6; text-align: center; font-family: 'Cormorant Garamond', serif; max-width: 300px; }
+  .auth-notice { font-size: 13.5px; line-height: 1.6; text-align: center; font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; max-width: 300px; }
   .auth-notice.info { color: ${palette.textMid}; }
   .auth-notice.error { color: #9A3B2F; }
-  .auth-foot { font-size: 11px; color: ${palette.textLight}; text-align: center; font-style: italic; font-family: 'Cormorant Garamond', serif; line-height: 1.7; max-width: 280px; }
+  .auth-foot { font-size: 11px; color: ${palette.textLight}; text-align: center; font-style: italic; font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; line-height: 1.7; max-width: 280px; }
 `;
 
 type Tab = "magic" | "password";

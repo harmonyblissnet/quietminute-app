@@ -27,8 +27,18 @@ export function useUnlock() {
     }
     setUnlocked(true);
 
-    const endpoint = rec.method === "gumroad" ? "/api/gumroad-verify" : "/api/access-code";
-    const body = rec.method === "gumroad" ? { licenseKey: rec.key } : { code: rec.code };
+    let endpoint: string;
+    let body: Record<string, string>;
+    if (rec.method === "gumroad") {
+      endpoint = "/api/gumroad-verify";
+      body = { licenseKey: rec.key };
+    } else if (rec.method === "preview") {
+      endpoint = "/api/preview-access";
+      body = { code: rec.code };
+    } else {
+      endpoint = "/api/access-code";
+      body = { code: rec.code };
+    }
 
     let active = true;
     (async () => {

@@ -8,7 +8,8 @@
 
 export type AccessRecord =
   | { method: "gumroad"; key: string; at: string }
-  | { method: "substack"; code: string; at: string };
+  | { method: "substack"; code: string; at: string }
+  | { method: "preview"; code: string; at: string }; // testing only; see api/preview-access.ts
 
 const KEY = "tqm_daily_access";
 

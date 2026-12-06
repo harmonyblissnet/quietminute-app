@@ -125,6 +125,13 @@ Other modules (added as the app grows beyond a single file):
   server-side in Vercel, never in the bundle. Never commit `.env.local`.
 - Only the license key or code is sent on verify — never reflections, check-ins
   or calendar data.
+- A **preview-only** unlock (`#preview` route → `api/preview-access.ts`, logic in
+  `api/_preview.ts`) lets you test The Daily Practice without a purchase. It is
+  gated on `VERCEL_ENV` and can **never** grant access in production (it returns
+  401 there, which also revokes any preview unlock). The code defaults to a
+  committed value (safe, since it is inert in production), overridable with
+  `PREVIEW_ACCESS_CODE`. It is a testing aid — remove it before the production
+  merge if a pristine production is preferred.
 - The free practice must always work with no account, no email, and no network.
 - Supabase auth (`src/auth/`, `useAuth()`) is kept but **dormant**; don't wire new
   features to it without a decision to revive accounts.

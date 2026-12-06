@@ -152,10 +152,16 @@ Other modules (added as the app grows beyond a single file):
 - Updates: `registerType: 'prompt'` + `skipWaiting: false` — a new SW **waits** and
   the user refreshes via the discreet note, so active sessions / unsaved reflections
   are never interrupted and versions never mix.
-- **`src/pwa/PwaStatus.tsx`** registers the SW (`virtual:pwa-register/react`), warms
-  the four MP3s once the shell is ready (skipped on data-saver), and shows two
-  discreet, translated notes (`pwa.*`): "ready to use offline" (once, only after the
-  shell AND all audio are cached) and "a new version is ready → refresh".
+- **`src/pwa/PwaStatus.tsx`** registers the SW (`virtual:pwa-register/react`) and
+  shows two discreet, translated notes (`pwa.*`). "ready to use offline" appears
+  only when the SW actually **controls** the page AND all four MP3s are present in
+  the Cache Storage as **complete 200** responses (a bare fetch, or a partial 206,
+  doesn't count — it size-verifies each against Content-Length); it warms them
+  (skipped on data-saver), is re-checked every load (repairing an evicted/partial
+  file) and shows only on the transition to ready, never a persisted/stale claim.
+  "a new version is ready → refresh" never auto-reloads; dismissing it is
+  session-only (the hook re-prompts on the next load). Offline font fallback uses
+  Georgia (serif) / system-ui (sans) until the Google Fonts are cached.
 - Offline paid access is preserved by `useUnlock` (trusts the local record; an
   offline re-verify throws and keeps access; revoke only on an explicit 401). New
   activations/restores still require the network. Service-worker cache cleanup only

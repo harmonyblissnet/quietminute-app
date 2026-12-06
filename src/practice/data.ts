@@ -55,9 +55,10 @@ export const breathingPatterns: BreathingPattern[] = [
 ];
 
 export const sounds: Sound[] = [
-  { id: "bowls", label: "Singing bowls", file: "/audio/bowls.mp3" },
+  { id: "bowls", label: "Singing bowls", file: "/audio/singing-bowls.mp3" },
   { id: "flute", label: "Flute", file: "/audio/flute.mp3" },
   { id: "ocean", label: "Ocean waves", file: "/audio/ocean.mp3" },
+  { id: "rain", label: "Rain", file: "/audio/rain.mp3" },
   { id: "silence", label: "Silence", file: null },
 ];
 

@@ -149,6 +149,14 @@ const css = `
   .unlock-dot { color: ${palette.border}; }
   .unlock-box { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
   .unlock-box .modal-input { max-width: 300px; text-align: center; }
+  .sound-credits { width: 100%; text-align: center; margin-top: 4px; }
+  .sound-credits-toggle { background: none; border: none; font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: ${palette.textLight}; cursor: pointer; padding: 4px 0; transition: color 0.2s; }
+  .sound-credits-toggle:hover { color: ${palette.accent}; }
+  .sound-credits-body { margin-top: 8px; text-align: left; font-family: 'Cormorant Garamond', serif; font-size: 11px; line-height: 1.6; color: ${palette.textLight}; }
+  .sound-credits-body p { margin-bottom: 8px; }
+  .sound-credits-body a { color: ${palette.accent}; text-decoration: underline; text-underline-offset: 2px; }
+  .sound-credits-body a:hover { color: ${palette.accentHover}; }
+  .sound-credits-mod { font-style: italic; }
 
   .dash-prompt { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; line-height: 1.5; color: ${palette.textDark}; text-align: center; padding: 4px; }
   .dash-cards { display: flex; flex-direction: column; gap: 10px; width: 100%; }

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readJsonBody } from "../api/_body.ts";
+import { readJsonBody } from "../api/_body.mjs";
 
 test("already-parsed object body is returned as-is", async () => {
   assert.deepEqual(await readJsonBody({ body: { code: "x" } }), { code: "x" });

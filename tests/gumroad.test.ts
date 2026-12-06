@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { classify, verifyLicense, verdictToHttp } from "../api/_gumroad.ts";
+import { classify, verifyLicense, verdictToHttp } from "../api/_gumroad.mjs";
 
 // A fake fetch returning a chosen HTTP status + JSON body, matching the shape
 // verifyLicense expects. `ok` defaults to the 2xx rule unless overridden.

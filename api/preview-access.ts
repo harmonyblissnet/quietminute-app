@@ -11,8 +11,8 @@
 // environment) so a browser visit can confirm the function is deployed and which
 // VERCEL_ENV it sees.
 
-import { evaluatePreview } from "./_preview";
-import { readJsonBody } from "./_body";
+import { evaluatePreview } from "./_preview.mjs";
+import { readJsonBody } from "./_body.mjs";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export default async function handler(req: any, res: any) {

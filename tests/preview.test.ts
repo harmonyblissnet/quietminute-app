@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { evaluatePreview } from "../api/_preview.ts";
+import { evaluatePreview } from "../api/_preview.mjs";
 
 test("production is ALWAYS blocked, even with the correct code", () => {
   assert.equal(evaluatePreview("production", "quiet-preview", "quiet-preview"), "blocked");

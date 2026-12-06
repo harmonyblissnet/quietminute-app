@@ -7,7 +7,7 @@
 // Rotate the code anytime: devices holding the old one re-validate here, get a
 // 401, and are simply asked for the new code.
 
-import { readJsonBody } from "./_body";
+import { readJsonBody } from "./_body.mjs";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export default async function handler(req: any, res: any) {

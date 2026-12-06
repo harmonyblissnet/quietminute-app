@@ -11,8 +11,8 @@
 // failure (Gumroad outage, rate limit, timeout, network, malformed body) — the
 // client keeps existing access on anything that is not a 401. See api/_gumroad.ts.
 
-import { verifyLicense, verdictToHttp } from "./_gumroad";
-import { readJsonBody } from "./_body";
+import { verifyLicense, verdictToHttp } from "./_gumroad.mjs";
+import { readJsonBody } from "./_body.mjs";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export default async function handler(req: any, res: any) {

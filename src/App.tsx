@@ -6,6 +6,7 @@ import { PrivacyStatement } from "./PrivacyStatement";
 import { CheckInRoot } from "./checkin/CheckInRoot";
 import { BreathingCircle } from "./components/BreathingCircle";
 import { AddToHomeScreen } from "./components/AddToHomeScreen";
+import { PwaStatus } from "./pwa/PwaStatus";
 import { LanguageProvider, useT, T } from "./i18n/LanguageContext";
 import { LanguageSwitcher } from "./i18n/LanguageSwitcher";
 
@@ -203,6 +204,12 @@ const css = `
   .a2hs-toggle { background: none; border: none; font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: ${palette.textLight}; cursor: pointer; padding: 2px 0; transition: color 0.2s; }
   .a2hs-toggle:hover { color: ${palette.accent}; }
   .a2hs-steps { margin-top: 8px; font-size: 11px; line-height: 1.7; color: ${palette.textLight}; font-style: italic; font-family: 'Cormorant Garamond', serif; text-transform: none; letter-spacing: 0; }
+  .pwa-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 20px; z-index: 60; display: flex; align-items: center; gap: 12px; background: ${palette.bgCard}; border: 1px solid ${palette.border}; border-radius: 40px; padding: 10px 18px; box-shadow: 0 8px 30px ${palette.accentGlow}; font-family: 'Jost', sans-serif; font-size: 12px; color: ${palette.textMid}; max-width: calc(100vw - 32px); animation: fadeIn 0.4s ease; }
+  .pwa-toast-text { letter-spacing: 0.02em; }
+  .pwa-toast-action { background: none; border: none; color: ${palette.accent}; font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.04em; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
+  .pwa-toast-action:hover { color: ${palette.accentHover}; }
+  .pwa-toast-close { background: none; border: none; color: ${palette.textLight}; font-size: 18px; line-height: 1; cursor: pointer; padding: 0 2px; }
+  .pwa-toast-close:hover { color: ${palette.textMid}; }
 
   /* Daily check-in */
   .checkin { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; max-width: 380px; animation: fadeIn 0.5s ease; }
@@ -498,6 +505,7 @@ function AppShell() {
           <AddToHomeScreen />
         </footer>
       </div>
+      <PwaStatus />
     </>
   );
 }

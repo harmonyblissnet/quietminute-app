@@ -2,10 +2,11 @@
 // Kept in one module so vite.config and the tests import the exact same object.
 //
 // Colours match the app background (src/theme.ts `palette.bg`). Service-worker
-// rules below deliberately: precache the app shell (JS/CSS/HTML/icons — which
-// contains all five languages); runtime-cache Google Fonts and the ambient audio
-// (with Range-request support for iOS); and NEVER touch /api (license verification
-// and access codes are always network-only and never cached).
+// rules below deliberately: precache the app shell (JS/CSS/HTML/icons + the
+// self-hosted woff2 fonts — which contains all five languages); runtime-cache the
+// ambient audio (with Range-request support for iOS); and NEVER touch /api (license
+// verification and access codes are always network-only and never cached). The app
+// makes no external requests (fonts are self-hosted, not from Google).
 
 const BG = "#EDE6DC"; // palette.bg
 
@@ -32,7 +33,7 @@ export const pwaWorkbox = {
   // App shell: everything needed to cold-start offline. The bundled JS carries all
   // five languages and all free + premium UI. MP3s are intentionally NOT precached
   // (handled at runtime so Range requests work and the 7.8 MB isn't force-loaded).
-  globPatterns: ["**/*.{js,css,html,ico,png,svg,webmanifest}"],
+  globPatterns: ["**/*.{js,css,html,ico,png,svg,webmanifest,woff2}"],
   navigateFallback: "/index.html",
   navigateFallbackDenylist: [/^\/api\//],
   cleanupOutdatedCaches: true,
@@ -40,24 +41,6 @@ export const pwaWorkbox = {
   skipWaiting: false, // a NEW version waits — never interrupts an active session / mixes versions
   maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
   runtimeCaching: [
-    {
-      urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-      handler: "CacheFirst",
-      options: {
-        cacheName: "tqm-google-fonts-css",
-        expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365 },
-        cacheableResponse: { statuses: [0, 200] },
-      },
-    },
-    {
-      urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-      handler: "CacheFirst",
-      options: {
-        cacheName: "tqm-google-fonts-webfonts",
-        expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 },
-        cacheableResponse: { statuses: [0, 200] },
-      },
-    },
     {
       // Ambient loops — Range-request capable so iOS Safari can seek/stream offline.
       urlPattern: /\/audio\/[^?]*\.mp3$/i,

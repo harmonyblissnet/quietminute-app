@@ -11,8 +11,6 @@ import { LanguageProvider, useT, T } from "./i18n/LanguageContext";
 import { LanguageSwitcher } from "./i18n/LanguageSwitcher";
 
 const css = `
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body { background: ${palette.bg}; font-family: 'Jost', -apple-system, 'Segoe UI', Roboto, sans-serif; color: ${palette.textDark}; -webkit-font-smoothing: antialiased; }

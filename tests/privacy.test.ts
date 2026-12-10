@@ -43,6 +43,7 @@ test("the required links appear verbatim in every language", () => {
   const urls = [
     "mailto:hello@naomietnel.com",
     "https://gumroad.com/privacy",
+    "https://gumroad.com/dpa",
     "https://vercel.com/legal/privacy-policy",
     "/fonts/OFL.txt",
     "https://autoriteitpersoonsgegevens.nl",

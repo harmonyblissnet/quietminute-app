@@ -64,7 +64,7 @@ export const es: PrivacyDoc = {
       p: "The Quiet Minute es una Progressive Web App (PWA): puedes añadirla a tu pantalla de inicio y usarla sin conexión. En palabras sencillas:",
     },
     {
-      p: "• Un **service worker** es un pequeño ayudante que tu navegador ejecuta para el sitio. Guarda los archivos de la app en **Cache Storage** para que la app pueda abrirse sin red.\n• Guardamos en caché **la app misma** — su código, estilos, **tipografías**, iconos y las cuatro pistas de **audio** ambiente — en tu dispositivo, para que la práctica gratuita y (para quienes la han activado) los sonidos de respiración de pago funcionen sin conexión.\n• El **almacenamiento local** (descrito más arriba) guarda tus registros, el calendario, el idioma y el desbloqueo.",
+      p: "• Un **service worker** es un pequeño ayudante que tu navegador ejecuta para el sitio. Guarda los archivos de la app en **Cache Storage** para que la app pueda abrirse sin red.\n• El **núcleo de la app** — su código, estilos, **tipografías** e iconos — se guarda en tu dispositivo, para que la práctica gratuita funcione sin conexión.\n• Las cuatro pistas de **audio** ambiente **no** se precargan con la app: cada una se guarda localmente solo una vez que se ha cargado en línea (la app también intenta descargarlas en segundo plano mientras estás en línea), así que una pista — incluidos los sonidos de respiración de pago — puede no estar disponible sin conexión hasta que se haya almacenado de ese modo.\n• El **almacenamiento local** (descrito más arriba) guarda tus registros, el calendario, el idioma y el desbloqueo.",
     },
     {
       p: "Preparar todo para el uso sin conexión, y activar una compra, **necesitan conexión a internet** la primera vez. **No podemos garantizar una disponibilidad sin conexión permanente ni un almacenamiento local permanente** — los navegadores pueden vaciar cachés o almacenamiento para liberar espacio, tras lo cual la app simplemente vuelve a prepararse la próxima vez que estés en línea.",
@@ -80,7 +80,7 @@ export const es: PrivacyDoc = {
 
     { h: "Cookies y almacenamiento esencial en el dispositivo" },
     {
-      p: "The Quiet Minute **no usa cookies de publicidad ni de seguimiento entre sitios**. El almacenamiento que sí usa — la caché del service worker y el almacenamiento local — existe únicamente para ofrecerte la app que pediste: uso sin conexión, recordar tu desbloqueo y tu idioma, y guardar tus registros cuando tú lo decides. No implica ningún seguimiento y se queda en tu dispositivo, y puedes borrarlo cuando quieras.",
+      p: "The Quiet Minute **no usa cookies de publicidad ni de seguimiento entre sitios**. El almacenamiento que sí usa — la caché del service worker y el almacenamiento local — está ahí únicamente para ofrecerte la app que pediste: uso sin conexión, recordar tu desbloqueo y tu idioma, y guardar tus registros cuando tú lo decides. No implica ningún seguimiento, se queda en tu dispositivo, y puedes borrarlo cuando quieras. La mayor parte es esencial para las funciones que has pedido; no afirmamos que cada elemento quede automáticamente exento de los requisitos de consentimiento, y limitamos el almacenamiento a lo que la app necesita.",
     },
 
     { h: "Por qué tratamos datos, y la base jurídica" },
@@ -94,7 +94,7 @@ export const es: PrivacyDoc = {
 
     { h: "Cuánto tiempo se conservan los datos" },
     {
-      p: "• **En tu dispositivo:** mientras tú los conserves — hasta que los borres o tu navegador los elimine. No fijamos ningún plazo de conservación porque no tenemos ninguna copia.\n• **Registros de compra:** Gumroad los conserva bajo su propia política. Naomi conserva la información de compra necesaria para cumplir obligaciones legales (como la conservación de registros fiscales y contables) durante el tiempo que exige la ley, y no más.\n• **Registros del servidor:** Vercel conserva los registros técnicos bajo su propia política.",
+      p: "• **En tu dispositivo:** mientras tú los conserves — hasta que los borres o tu navegador los elimine. No fijamos ningún plazo de conservación porque no tenemos ninguna copia.\n• **Registros de compra:** Gumroad los conserva bajo su propia política. Los registros empresariales neerlandeses, como las facturas y la contabilidad, están sujetos por lo general a una **obligación legal de conservación de siete años** (más tiempo para ciertos registros cuando corresponde), así que Naomi conserva la información de compra necesaria para fines fiscales y contables durante ese periodo. Esto no significa que cada campo de datos personales se conserve siete años: lo que no sea necesario para esa obligación se conserva solo mientras su finalidad lo requiera, y no más.\n• **Registros del servidor:** Vercel conserva los registros técnicos bajo su propia política.",
     },
 
     { h: "A dónde van tus datos" },
@@ -102,7 +102,7 @@ export const es: PrivacyDoc = {
       p: "Las únicas partes que reciben datos personales son nuestros proveedores: **Vercel** (alojamiento) y **Gumroad** (pagos y verificación de licencias). No vendemos ni compartimos tus datos con nadie más.",
     },
     {
-      p: "Vercel y Gumroad tienen su sede en los Estados Unidos, por lo que parte del tratamiento puede producirse fuera del Espacio Económico Europeo. En el caso de **Vercel**, se aplica una adenda de tratamiento de datos (Data Processing Addendum) bajo nuestro plan Pro, que incluye las **Cláusulas Contractuales Tipo** de la UE para las transferencias internacionales aplicables. En el caso de **Gumroad**, la intención es que esas transferencias se amparen en garantías adecuadas — por ejemplo las Cláusulas Contractuales Tipo o el Marco de Privacidad de Datos UE–EE. UU. — tal como se expone en su propia política de privacidad. Esto describe las garantías que se aplican o se pretenden aplicar; no es una afirmación de que todos los requisitos de transferencia internacional o del RGPD se cumplan automáticamente.",
+      p: "Vercel y Gumroad tienen su sede en los Estados Unidos, por lo que parte del tratamiento puede producirse fuera del Espacio Económico Europeo. En el caso de **Vercel**, se aplica una adenda de tratamiento de datos (Data Processing Addendum) bajo nuestro plan Pro, que incluye las **Cláusulas Contractuales Tipo** de la UE para las transferencias internacionales aplicables. En el caso de **Gumroad**, su [política de privacidad](https://gumroad.com/privacy) indica que se ampara en las Cláusulas Contractuales Tipo para las transferencias de datos personales del EEE a los Estados Unidos, y su [adenda de tratamiento de datos](https://gumroad.com/dpa) incorpora las Cláusulas Contractuales Tipo para las transferencias aplicables de datos del vendedor — actuando Gumroad como responsable del tratamiento independiente para los datos de pago y de cuenta que recoge como Merchant of Record, y como encargado del tratamiento para los datos del vendedor que gestiona por cuenta nuestra. Esto describe las garantías que se aplican; no es una afirmación de que todos los requisitos de transferencia internacional o del RGPD se cumplan automáticamente.",
     },
 
     { h: "Tus derechos" },

@@ -67,7 +67,7 @@ export const en: PrivacyDoc = {
       p: "The Quiet Minute is a Progressive Web App (PWA): you can add it to your home screen and use it offline. In plain terms:",
     },
     {
-      p: "• A **service worker** is a small helper your browser runs for the site. It stores the app's files in **Cache Storage** so the app can open without a network.\n• We cache the **app itself** — its code, styles, **fonts**, icons and the four ambient **audio** tracks — on your device, so the free practice and (for activated users) the paid breathing sounds work offline.\n• **Local storage** (described above) holds your check-ins, calendar, language and unlock.",
+      p: "• A **service worker** is a small helper your browser runs for the site. It stores the app's files in **Cache Storage** so the app can open without a network.\n• The **app shell** — its code, styles, **fonts** and icons — is stored on your device, so the free practice works offline.\n• The four ambient **audio** tracks are **not** precached with the app: each is saved locally only once it has loaded online (the app also tries to fetch them in the background while you are online), so a track — including the paid breathing sounds — may not be available offline until it has been cached that way.\n• **Local storage** (described above) holds your check-ins, calendar, language and unlock.",
     },
     {
       p: "Preparing everything for offline, and activating a purchase, **need an internet connection** the first time. We **cannot guarantee permanent offline availability or permanent local storage** — browsers may clear caches or storage to free up space, after which the app simply re-prepares the next time you are online.",
@@ -83,7 +83,7 @@ export const en: PrivacyDoc = {
 
     { h: "Cookies & essential device storage" },
     {
-      p: "The Quiet Minute uses **no advertising or cross-site tracking cookies**. The storage it does use — the service-worker cache and local storage — exists only to provide the app you asked for: offline use, remembering your unlock and language, and saving your check-ins when you choose to. It involves no tracking and stays on your device, and you can clear it anytime.",
+      p: "The Quiet Minute uses **no advertising or cross-site tracking cookies**. The storage it does use — the service-worker cache and local storage — is there only to provide the app you asked for: offline use, remembering your unlock and language, and saving your check-ins when you choose to. It involves no tracking, stays on your device, and you can clear it anytime. Most of this is essential to features you have asked for; we do not claim that every item automatically qualifies for an exemption from consent requirements, and we keep storage to what the app needs.",
     },
 
     { h: "Why we process data, and the legal basis" },
@@ -99,7 +99,7 @@ export const en: PrivacyDoc = {
 
     { h: "How long data is kept" },
     {
-      p: "• **On your device:** for as long as you keep it — until you clear it or your browser removes it. We set no retention because we hold no copy.\n• **Purchase records:** Gumroad keeps these under its own policy. Naomi keeps the purchase information needed to meet legal obligations (such as tax and accounting record-keeping) for as long as the law requires, and no longer.\n• **Server logs:** Vercel retains technical logs under its own policy.",
+      p: "• **On your device:** for as long as you keep it — until you clear it or your browser removes it. We set no retention because we hold no copy.\n• **Purchase records:** Gumroad keeps these under its own policy. Dutch business records such as invoices and accounts are generally subject to a **seven-year** statutory retention requirement (longer for certain records where applicable), so Naomi keeps the purchase information needed for tax and accounting for that period. This does not mean every personal-data field is held for seven years — anything not needed for that obligation is kept only as long as its purpose requires, and no longer.\n• **Server logs:** Vercel retains technical logs under its own policy.",
     },
 
     { h: "Where your data goes" },
@@ -107,7 +107,7 @@ export const en: PrivacyDoc = {
       p: "The only parties that receive personal data are our providers: **Vercel** (hosting) and **Gumroad** (payments and licence verification). We do not sell or share your data with anyone else.",
     },
     {
-      p: "Vercel and Gumroad are based in the United States, so some processing may take place outside the European Economic Area. For **Vercel**, a Data Processing Addendum applies under our Pro plan and includes the EU **Standard Contractual Clauses** for applicable international transfers. For **Gumroad**, such transfers are intended to rely on appropriate safeguards — for example the Standard Contractual Clauses and/or the EU–US Data Privacy Framework — as set out in its own privacy policy. This describes the safeguards that apply or are intended; it is not a claim that every international-transfer or GDPR requirement is automatically met.",
+      p: "Vercel and Gumroad are based in the United States, so some processing may take place outside the European Economic Area. For **Vercel**, a Data Processing Addendum applies under our Pro plan and includes the EU **Standard Contractual Clauses** for applicable international transfers. For **Gumroad**, its [privacy policy](https://gumroad.com/privacy) states that it relies on the Standard Contractual Clauses for transfers of personal data from the EEA to the United States, and its [Data Processing Addendum](https://gumroad.com/dpa) incorporates the Standard Contractual Clauses for applicable transfers of seller data — with Gumroad acting as an independent controller for the payment and account data it collects as Merchant of Record, and as a processor for the seller data it handles on our behalf. This describes the safeguards that apply; it is not a claim that every international-transfer or GDPR requirement is automatically met.",
     },
 
     { h: "Your rights" },

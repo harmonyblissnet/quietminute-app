@@ -64,7 +64,7 @@ export const nl: PrivacyDoc = {
       p: "The Quiet Minute is een Progressive Web App (PWA): je kunt 'm op je beginscherm zetten en offline gebruiken. In gewone taal:",
     },
     {
-      p: "• Een **service worker** is een klein hulpje dat je browser voor de site draait. Het bewaart de bestanden van de app in **Cache Storage**, zodat de app kan openen zonder netwerk.\n• We cachen **de app zelf** — de code, stijlen, **lettertypen**, iconen en de vier ambient **audio**-tracks — op je apparaat, zodat de gratis oefening en (voor geactiveerde gebruikers) de betaalde ademgeluiden offline werken.\n• **Lokale opslag** (hierboven beschreven) bewaart je check-ins, kalender, taal en ontgrendeling.",
+      p: "• Een **service worker** is een klein hulpje dat je browser voor de site draait. Het bewaart de bestanden van de app in **Cache Storage**, zodat de app kan openen zonder netwerk.\n• De **app-shell** — de code, stijlen, **lettertypen** en iconen — wordt op je apparaat bewaard, zodat de gratis oefening offline werkt.\n• De vier ambient **audio**-tracks worden **niet** vooraf met de app opgeslagen: elke track wordt pas lokaal bewaard zodra hij online is geladen (de app probeert ze ook op de achtergrond op te halen terwijl je online bent), dus een track — inclusief de betaalde ademgeluiden — is misschien pas offline beschikbaar nadat hij op die manier is gecachet.\n• **Lokale opslag** (hierboven beschreven) bewaart je check-ins, kalender, taal en ontgrendeling.",
     },
     {
       p: "Alles klaarmaken voor offline, en een aankoop activeren, **hebben de eerste keer een internetverbinding nodig**. We **kunnen geen permanente offline-beschikbaarheid of permanente lokale opslag garanderen** — browsers kunnen caches of opslag opruimen om ruimte te maken, waarna de app zich de volgende keer dat je online bent gewoon opnieuw klaarmaakt.",
@@ -80,7 +80,7 @@ export const nl: PrivacyDoc = {
 
     { h: "Cookies & essentiële opslag op je apparaat" },
     {
-      p: "The Quiet Minute gebruikt **geen advertentie- of cross-site-trackingcookies**. De opslag die wel wordt gebruikt — de service-worker-cache en de lokale opslag — bestaat alleen om de app te leveren waar je om vroeg: offline gebruik, het onthouden van je ontgrendeling en taal, en het bewaren van je check-ins wanneer jij dat kiest. Er is geen tracking bij betrokken en het blijft op je apparaat, en je kunt het altijd wissen.",
+      p: "The Quiet Minute gebruikt **geen advertentie- of cross-site-trackingcookies**. De opslag die wel wordt gebruikt — de service-worker-cache en de lokale opslag — is er alleen om de app te leveren waar je om vroeg: offline gebruik, het onthouden van je ontgrendeling en taal, en het bewaren van je check-ins wanneer jij dat kiest. Er is geen tracking bij betrokken, het blijft op je apparaat, en je kunt het altijd wissen. Het meeste hiervan is essentieel voor functies waar je om hebt gevraagd; we beweren niet dat elk item automatisch in aanmerking komt voor een uitzondering op de toestemmingsvereisten, en we beperken de opslag tot wat de app nodig heeft.",
     },
 
     { h: "Waarom we gegevens verwerken, en de rechtsgrond" },
@@ -92,7 +92,7 @@ export const nl: PrivacyDoc = {
 
     { h: "Hoelang gegevens worden bewaard" },
     {
-      p: "• **Op je apparaat:** zolang jij ze houdt — tot je ze wist of je browser ze verwijdert. Wij stellen geen bewaartermijn in omdat we geen kopie hebben.\n• **Aankoopgegevens:** Gumroad bewaart deze onder zijn eigen beleid. Naomi bewaart de aankoopinformatie die nodig is om aan wettelijke verplichtingen te voldoen (zoals de fiscale en administratieve bewaarplicht) zolang de wet dat vereist, en niet langer.\n• **Serverlogs:** Vercel bewaart technische logs onder zijn eigen beleid.",
+      p: "• **Op je apparaat:** zolang jij ze houdt — tot je ze wist of je browser ze verwijdert. Wij stellen geen bewaartermijn in omdat we geen kopie hebben.\n• **Aankoopgegevens:** Gumroad bewaart deze onder zijn eigen beleid. Nederlandse bedrijfsadministratie, zoals facturen en de boekhouding, valt doorgaans onder een **wettelijke bewaartermijn van zeven jaar** (langer voor bepaalde stukken waar dat van toepassing is), dus Naomi bewaart de aankoopinformatie die nodig is voor belasting en boekhouding gedurende die periode. Dat betekent niet dat elk persoonsgegeven zeven jaar wordt bewaard — alles wat niet voor die verplichting nodig is, wordt alleen bewaard zolang het doel dat vereist, en niet langer.\n• **Serverlogs:** Vercel bewaart technische logs onder zijn eigen beleid.",
     },
 
     { h: "Waar je gegevens heen gaan" },
@@ -100,7 +100,7 @@ export const nl: PrivacyDoc = {
       p: "De enige partijen die persoonsgegevens ontvangen zijn onze dienstverleners: **Vercel** (hosting) en **Gumroad** (betalingen en licentieverificatie). We verkopen of delen je gegevens met niemand anders.",
     },
     {
-      p: "Vercel en Gumroad zijn gevestigd in de Verenigde Staten, dus een deel van de verwerking kan buiten de Europese Economische Ruimte plaatsvinden. Voor **Vercel** geldt onder ons Pro-abonnement een Data Processing Addendum, met daarin de EU-**modelcontractbepalingen** (Standard Contractual Clauses) voor toepasselijke internationale doorgiften. Voor **Gumroad** is het de bedoeling dat zulke doorgiften steunen op passende waarborgen — bijvoorbeeld de modelcontractbepalingen en/of het EU–US Data Privacy Framework — zoals beschreven in zijn eigen privacybeleid. Dit beschrijft de waarborgen die gelden of beoogd zijn; het is geen bewering dat aan elke eis voor internationale doorgifte of de AVG automatisch is voldaan.",
+      p: "Vercel en Gumroad zijn gevestigd in de Verenigde Staten, dus een deel van de verwerking kan buiten de Europese Economische Ruimte plaatsvinden. Voor **Vercel** geldt onder ons Pro-abonnement een Data Processing Addendum, met daarin de EU-**modelcontractbepalingen** (Standard Contractual Clauses) voor toepasselijke internationale doorgiften. Voor **Gumroad** vermeldt het [privacybeleid](https://gumroad.com/privacy) dat het voor doorgifte van persoonsgegevens vanuit de EER naar de Verenigde Staten steunt op de Standard Contractual Clauses, en neemt het [Data Processing Addendum](https://gumroad.com/dpa) de Standard Contractual Clauses op voor toepasselijke doorgiften van verkopersgegevens — waarbij Gumroad optreedt als zelfstandige verwerkingsverantwoordelijke voor de betaal- en accountgegevens die het als Merchant of Record verzamelt, en als verwerker voor de verkopersgegevens die het namens ons verwerkt. Dit beschrijft de waarborgen die gelden; het is geen bewering dat aan elke eis voor internationale doorgifte of de AVG automatisch is voldaan.",
     },
 
     { h: "Je rechten" },

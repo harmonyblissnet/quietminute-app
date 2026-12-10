@@ -38,9 +38,12 @@ test("ambient audio is runtime-cached with Range support, not precached", () => 
   assert.ok(!pwaWorkbox.globPatterns.join(",").includes("mp3"), "mp3 must not be precached");
 });
 
-test("Google Fonts are runtime-cached for offline", () => {
-  assert.ok(pwaWorkbox.runtimeCaching.some((rc) => rc.urlPattern.test("https://fonts.gstatic.com/s/x.woff2")));
-  assert.ok(pwaWorkbox.runtimeCaching.some((rc) => rc.urlPattern.test("https://fonts.googleapis.com/css2?x")));
+test("fonts are self-hosted: woff2 precached, no Google Fonts runtime rule", () => {
+  assert.ok(pwaWorkbox.globPatterns.join(",").includes("woff2"), "woff2 must be precached");
+  for (const rc of pwaWorkbox.runtimeCaching) {
+    assert.ok(!rc.urlPattern.test("https://fonts.gstatic.com/s/x.woff2"), "no gstatic runtime rule");
+    assert.ok(!rc.urlPattern.test("https://fonts.googleapis.com/css2?x"), "no googleapis runtime rule");
+  }
 });
 
 test("updates wait (no skipWaiting) so active sessions aren't interrupted", () => {

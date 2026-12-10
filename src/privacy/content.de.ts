@@ -3,7 +3,7 @@ import type { PrivacyDoc } from "./types";
 export const de: PrivacyDoc = {
   title: "Datenschutz & deine Daten",
   back: "← zurück",
-  updated: "Zuletzt aktualisiert: 7. Dezember 2026",
+  updated: "Zuletzt aktualisiert: 10. Dezember 2026",
   blocks: [
     {
       p: "The Quiet Minute (thequietminute.app) ist eine kleine Achtsamkeitspraxis von Naomi Etnel. Diese Seite erklärt in einfachen Worten, was mit deinen Daten passiert. Kurz gesagt: Es gibt kein Konto, wir fragen nie nach deinem Namen oder deiner E-Mail-Adresse, und fast alles, was du tust, bleibt auf deinem eigenen Gerät. Was du in den Übungen schreibst, wird überhaupt nie gespeichert.",
@@ -38,7 +38,16 @@ export const de: PrivacyDoc = {
       p: "**Es ist kein Quiet Minute-Konto nötig** — nie. The Daily Practice ist ein einmaliger Kauf.",
     },
     {
-      p: "Die Zahlung wird von **Gumroad** abgewickelt, das als **Merchant of Record** (der offizielle Verkäufer) auftritt: Gumroad verarbeitet deine Zahlung und kümmert sich um die Mehrwertsteuer. Wir sehen deine Kartendaten nie. Als verkaufende Person kann Naomi die Kaufdaten sehen, die Gumroad bereitstellt — in der Regel deine E-Mail-Adresse, das Produkt, den Betrag, dein Land (für die Steuer) und deinen Lizenzschlüssel — über das Dashboard von Gumroad, aber nicht deine vollständigen Zahlungskartendaten. Gumroad ist die Stelle, die deine Zahlungsinformationen erhebt und speichert, unter seiner eigenen [Datenschutzerklärung](https://gumroad.com/privacy).",
+      p: "Die Zahlung wird von **Gumroad** abgewickelt, das als **Merchant of Record** (der offizielle Verkäufer) auftritt: Gumroad verarbeitet deine Zahlung und kümmert sich um die Mehrwertsteuer. Wir sehen deine Kartendaten nie, und Gumroad ist die Stelle, die deine Zahlungsinformationen erhebt und speichert, unter seiner eigenen [Datenschutzerklärung](https://gumroad.com/privacy).",
+    },
+    {
+      p: "Welche Angaben uns erreichen, hängt von der Transaktion ab. Weil wir die verkaufende Seite sind, kann Gumroad uns über sein Dashboard und seinen Verkaufsexport einige der folgenden Angaben bereitstellen:",
+    },
+    {
+      p: "• deinen **Namen und deine E-Mail-Adresse** sowie weitere Kontaktdaten;\n• **Rechnungs- oder Adressdaten**, sofern sie erhoben werden;\n• **Kauf- und Bestelldaten** — Produkte, Datumsangaben, Beträge, Steuern und Währung;\n• die **Zahlungsart und Transaktionsreferenzen** — aber nie deine vollständigen Zahlungskartendaten;\n• deine **Lizenzschlüssel**, Aktivierungszahlen und den Lizenzstatus;\n• **Rückerstattungen, Streitfälle und den Zugangsstatus**;\n• **Empfehlungsquelle, Marketing-Attribution und E-Mail-Einstellungen**;\n• **Produktnutzungs-Aktivität, Informationen zum Öffnen von E-Mails sowie etwaige Bewertungen oder Rezensionen**, sofern verfügbar.",
+    },
+    {
+      p: "Nicht jeder Punkt trifft auf jeden Kauf zu. Wir verwenden die von Gumroad bereitgestellten Kaufinformationen nur für **Auftragsabwicklung, Lizenzprüfung, Kundensupport, Rückerstattungen sowie geltende buchhalterische und gesetzliche Pflichten** — niemals für Marketing ohne eine passende Rechtsgrundlage. Sie liegen bei Gumroad und bleiben getrennt von allem, was The Quiet Minute auf deinem Gerät speichert: Was du in den Übungen schreibst und deine Check-ins sind nie Teil deines Gumroad-Kaufdatensatzes.",
     },
     {
       p: "Um die bezahlte Ebene zu öffnen, gibst du deinen **Gumroad-Lizenzschlüssel** ein. Dieser Schlüssel wird **auf deinem Gerät gespeichert** und **an unseren Prüf-Endpunkt und weiter an Gumroad gesendet**, um den Kauf zu bestätigen — sowohl bei der ersten Aktivierung als auch ab und zu, wenn du **online** zurückkehrst, um ihn erneut zu prüfen. Nur der Schlüssel wird gesendet; nie etwas von dem, was du geschrieben hast.",
@@ -63,7 +72,7 @@ export const de: PrivacyDoc = {
 
     { h: "Hosting & die Dienste, die wir nutzen" },
     {
-      p: "• **Vercel** hostet die Website und führt unsere kleine Prüffunktion aus. Wie jeder Host verarbeiten die Server von Vercel grundlegende technische Anfragedaten (etwa deine IP-Adresse und deinen Browsertyp), um die Website auszuliefern und zu sichern — übliche Server-Protokollierung, kein Tracking durch uns. [Datenschutzerklärung von Vercel](https://vercel.com/legal/privacy-policy).\n• **Gumroad** verarbeitet Käufe und Lizenzprüfungen, wie oben beschrieben ([Datenschutzerklärung](https://gumroad.com/privacy)).\n• **Schriften werden selbst gehostet.** Die App liefert die Schriftarten Cormorant Garamond und Jost von unserer eigenen Website aus und stellt **keine Anfragen an Google Fonts** oder an Dritte für Schriften ([Schriftlizenzen](/fonts/OFL.txt)).\n• Es werden **keine Analyse-, Werbe- oder Tracking-Dienste** genutzt.",
+      p: "• **Vercel** hostet die Website und führt unsere kleine Prüffunktion aus. Wie jeder Host verarbeiten die Server von Vercel grundlegende technische Anfragedaten (etwa deine IP-Adresse und deinen Browsertyp), um die Website auszuliefern und zu sichern — übliche Server-Protokollierung, kein Tracking durch uns. Unser Vercel-Team nutzt einen kostenpflichtigen (Pro-)Tarif mit **deaktiviertem KI-Training**, und Vercels **Datenschutz-Zusatzvereinbarung (Data Processing Addendum)** gilt gemäß den Standard-Pro-Bedingungen. [Datenschutzerklärung von Vercel](https://vercel.com/legal/privacy-policy).\n• **Gumroad** verarbeitet Käufe und Lizenzprüfungen, wie oben beschrieben ([Datenschutzerklärung](https://gumroad.com/privacy)).\n• **Schriften werden selbst gehostet.** Die App liefert die Schriftarten Cormorant Garamond und Jost von unserer eigenen Website aus und stellt **keine Anfragen an Google Fonts** oder an Dritte für Schriften ([Schriftlizenzen](/fonts/OFL.txt)).\n• Es werden **keine Analyse-, Werbe- oder Tracking-Dienste** genutzt.",
     },
     {
       p: "**Nicht aktiv:** Der Code enthält eine ruhende Anmelde-Komponente (Supabase) aus einem früheren Entwurf — sie ist abgeschaltet und **es werden keine Daten an sie gesendet**. Die oben genannte Substack-Mitgliedschafts-Integration ist geplant, aber noch nicht aktiv.",
@@ -77,7 +86,7 @@ export const de: PrivacyDoc = {
     { h: "Warum wir Daten verarbeiten, und die Rechtsgrundlage" },
     { p: "Weil wir fast nichts aufbewahren, gibt es für uns wenig zu verarbeiten:" },
     {
-      p: "• **Die Website betreiben und sichern** (technische Anfragedaten bei Vercel) — unser *berechtigtes Interesse*, einen funktionierenden, sicheren Dienst bereitzustellen.\n• **Deinen Kauf prüfen** (dein Lizenzschlüssel, gesendet an unseren Endpunkt und an Gumroad) — um den *Vertrag zu erfüllen* für den bezahlten Zugang, den du gekauft hast, und unser *berechtigtes Interesse*, Missbrauch zu verhindern.\n• **Zahlung** — abgewickelt von Gumroad als Merchant of Record auf seinen eigenen Rechtsgrundlagen.\n• **Inhalte und Einstellungen auf deinem Gerät** (Check-ins, Kalender, Sprache) — *auf deine Veranlassung* gespeichert, um die Funktionen bereitzustellen, die du nutzt; das bleibt auf deinem Gerät und wird nicht von uns verarbeitet.",
+      p: "• **Die Website betreiben und sichern** (technische Anfragedaten bei Vercel) — unser *berechtigtes Interesse*, einen funktionierenden, sicheren Dienst bereitzustellen.\n• **Deinen Kauf abwickeln** (dein Lizenzschlüssel, gesendet an unseren Endpunkt und an Gumroad, sowie die von Gumroad bereitgestellten Bestelldaten) — um den *Vertrag zu erfüllen* für den bezahlten Zugang, den du gekauft hast, einschließlich Lizenzprüfung, Support und Rückerstattungen; unser *berechtigtes Interesse*, Missbrauch zu verhindern; und, für Steuer- und Buchhaltungsunterlagen, eine *rechtliche Verpflichtung*.\n• **Zahlung** — abgewickelt von Gumroad als Merchant of Record auf seinen eigenen Rechtsgrundlagen.\n• **Inhalte und Einstellungen auf deinem Gerät** (Check-ins, Kalender, Sprache) — *auf deine Veranlassung* gespeichert, um die Funktionen bereitzustellen, die du nutzt; das bleibt auf deinem Gerät und wird nicht von uns verarbeitet.",
     },
     {
       p: "Wir nutzen deine Daten nicht für Werbung oder Profiling, und wir verkaufen sie nicht.",
@@ -93,7 +102,7 @@ export const de: PrivacyDoc = {
       p: "Die einzigen Stellen, die personenbezogene Daten erhalten, sind unsere Dienstleister: **Vercel** (Hosting) und **Gumroad** (Zahlungen und Lizenzprüfung). Wir verkaufen oder teilen deine Daten mit niemandem sonst.",
     },
     {
-      p: "Vercel und Gumroad haben ihren Sitz in den Vereinigten Staaten und können Daten außerhalb des Europäischen Wirtschaftsraums verarbeiten. Wo das geschieht, sollen sich solche Übermittlungen auf **geeignete Garantien** stützen — zum Beispiel die EU-Standardvertragsklauseln und/oder das EU–US Data Privacy Framework — wie in der jeweils eigenen Datenschutzerklärung der Anbieter dargelegt.",
+      p: "Vercel und Gumroad haben ihren Sitz in den Vereinigten Staaten, daher kann ein Teil der Verarbeitung außerhalb des Europäischen Wirtschaftsraums stattfinden. Für **Vercel** gilt im Rahmen unseres Pro-Tarifs eine Datenschutz-Zusatzvereinbarung (Data Processing Addendum), die die EU-**Standardvertragsklauseln** für entsprechende internationale Übermittlungen enthält. Für **Gumroad** sollen sich solche Übermittlungen auf geeignete Garantien stützen — zum Beispiel die Standardvertragsklauseln und/oder das EU–US Data Privacy Framework — wie in seiner eigenen Datenschutzerklärung dargelegt. Dies beschreibt die Garantien, die gelten oder vorgesehen sind; es ist keine Zusicherung, dass jede Anforderung an internationale Übermittlungen oder jede DSGVO-Anforderung automatisch erfüllt ist.",
     },
 
     { h: "Deine Rechte" },

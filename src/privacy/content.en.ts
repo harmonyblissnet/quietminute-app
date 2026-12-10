@@ -6,7 +6,7 @@ import type { PrivacyDoc } from "./types";
 export const en: PrivacyDoc = {
   title: "Privacy & your data",
   back: "← back",
-  updated: "Last updated: 7 December 2026",
+  updated: "Last updated: 10 December 2026",
   blocks: [
     {
       p: "The Quiet Minute (thequietminute.app) is a small mindfulness practice by Naomi Etnel. This page explains, in plain language, what happens with your information. The short version: there is no account, we never ask for your name or email, and almost everything you do stays on your own device. The words you write in the exercises are never saved at all.",
@@ -41,7 +41,16 @@ export const en: PrivacyDoc = {
       p: "**No Quiet Minute account is needed** — ever. The Daily Practice is a one-time purchase.",
     },
     {
-      p: "Payment is handled by **Gumroad**, acting as **Merchant of Record** (the official seller): they process your payment and handle VAT. We never see your card details. As the seller, Naomi can see the purchase records Gumroad provides — typically your email address, the product, the amount, your country (for tax) and your licence key — through Gumroad's dashboard, but not your full payment-card details. Gumroad is the party that collects and stores your payment information, under its own [privacy policy](https://gumroad.com/privacy).",
+      p: "Payment is handled by **Gumroad**, acting as **Merchant of Record** (the official seller): Gumroad processes your payment and handles VAT. We never see your card details, and Gumroad is the party that collects and stores your payment information, under its own [privacy policy](https://gumroad.com/privacy).",
+    },
+    {
+      p: "Which details reach us depends on the transaction. As the seller — through Gumroad's dashboard and its sales export — Gumroad may make some of the following available to us:",
+    },
+    {
+      p: "• your **name and email address**, and other contact details;\n• **billing or address information**, where it is collected;\n• **purchase and order details** — products, dates, amounts, taxes and currency;\n• the **payment method and transaction references** — but never your full payment-card details;\n• your **licence keys**, activation counts and licence status;\n• **refunds, disputes and access status**;\n• **referral source, marketing attribution and email preferences**;\n• **product-access activity, email-open information, and any ratings or reviews**, where available.",
+    },
+    {
+      p: "Not every item applies to every purchase. We use the purchase information Gumroad makes available only for **order administration, licence verification, customer support, refunds, and applicable accounting and legal obligations** — never for marketing without an appropriate legal basis. It is held by Gumroad and stays separate from everything The Quiet Minute keeps on your device: your practice writing and your check-ins are never part of your Gumroad purchase record.",
     },
     {
       p: "To open the paid layer you enter your **Gumroad licence key**. That key is **saved on your device** and is **sent to our verification endpoint and on to Gumroad** to confirm the purchase — both when you first activate and, now and then when you reopen **while online**, to re-check it. Only the key is sent; never anything you have written.",
@@ -66,7 +75,7 @@ export const en: PrivacyDoc = {
 
     { h: "Hosting & the services we use" },
     {
-      p: "• **Vercel** hosts the site and runs our small verification function. Like any host, Vercel's servers process basic technical request data (such as your IP address and browser type) to deliver and secure the site — standard server logging, not tracking by us. Vercel's [privacy policy](https://vercel.com/legal/privacy-policy).\n• **Gumroad** processes purchases and licence checks, as described above ([privacy policy](https://gumroad.com/privacy)).\n• **Fonts are self-hosted.** The app serves the Cormorant Garamond and Jost typefaces from our own site and makes **no requests to Google Fonts** or any third party for fonts ([font licenses](/fonts/OFL.txt)).\n• **No analytics, advertising or tracking** services are used.",
+      p: "• **Vercel** hosts the site and runs our small verification function. Like any host, Vercel's servers process basic technical request data (such as your IP address and browser type) to deliver and secure the site — standard server logging, not tracking by us. Our Vercel team is on a paid (Pro) plan with **AI training disabled**, and Vercel's **Data Processing Addendum** applies under its standard Pro terms. Vercel's [privacy policy](https://vercel.com/legal/privacy-policy).\n• **Gumroad** processes purchases and licence checks, as described above ([privacy policy](https://gumroad.com/privacy)).\n• **Fonts are self-hosted.** The app serves the Cormorant Garamond and Jost typefaces from our own site and makes **no requests to Google Fonts** or any third party for fonts ([font licenses](/fonts/OFL.txt)).\n• **No analytics, advertising or tracking** services are used.",
     },
     {
       p: "**Not active:** the code contains a dormant sign-in component (Supabase) from an earlier design — it is switched off and **no data is sent to it**. The Substack membership integration above is planned, not yet active.",
@@ -82,7 +91,7 @@ export const en: PrivacyDoc = {
       p: "Because we keep almost nothing, there is little for us to process:",
     },
     {
-      p: "• **Running and securing the site** (technical request data at Vercel) — our *legitimate interest* in delivering a working, secure service.\n• **Verifying your purchase** (your licence key, sent to our endpoint and Gumroad) — to *perform the contract* for the paid access you bought, and our *legitimate interest* in preventing misuse.\n• **Payment** — handled by Gumroad as Merchant of Record under its own legal bases.\n• **Content and settings on your device** (check-ins, calendar, language) — stored *at your initiative* to provide the features you use; this stays on your device and is not processed by us.",
+      p: "• **Running and securing the site** (technical request data at Vercel) — our *legitimate interest* in delivering a working, secure service.\n• **Administering your purchase** (your licence key, sent to our endpoint and Gumroad, and the order information Gumroad makes available) — to *perform the contract* for the paid access you bought, including licence verification, support and refunds; our *legitimate interest* in preventing misuse; and, for tax and accounting records, a *legal obligation*.\n• **Payment** — handled by Gumroad as Merchant of Record under its own legal bases.\n• **Content and settings on your device** (check-ins, calendar, language) — stored *at your initiative* to provide the features you use; this stays on your device and is not processed by us.",
     },
     {
       p: "We do not use your data for advertising or profiling, and we do not sell it.",
@@ -98,7 +107,7 @@ export const en: PrivacyDoc = {
       p: "The only parties that receive personal data are our providers: **Vercel** (hosting) and **Gumroad** (payments and licence verification). We do not sell or share your data with anyone else.",
     },
     {
-      p: "Vercel and Gumroad are based in the United States and may process data outside the European Economic Area. Where that happens, such transfers are intended to rely on **appropriate safeguards** — for example the EU Standard Contractual Clauses and/or the EU–US Data Privacy Framework — as set out in each provider's own privacy policy.",
+      p: "Vercel and Gumroad are based in the United States, so some processing may take place outside the European Economic Area. For **Vercel**, a Data Processing Addendum applies under our Pro plan and includes the EU **Standard Contractual Clauses** for applicable international transfers. For **Gumroad**, such transfers are intended to rely on appropriate safeguards — for example the Standard Contractual Clauses and/or the EU–US Data Privacy Framework — as set out in its own privacy policy. This describes the safeguards that apply or are intended; it is not a claim that every international-transfer or GDPR requirement is automatically met.",
     },
 
     { h: "Your rights" },

@@ -20,8 +20,8 @@ const LANGS = Object.keys(DOCS);
 const kinds = (doc: PrivacyDoc) => doc.blocks.map((b) => ("h" in b ? "h" : "p")).join(",");
 const text = (doc: PrivacyDoc) => doc.blocks.map((b) => ("h" in b ? b.h : b.p)).join("\n");
 
-test("English is the expected shape (44 blocks)", () => {
-  assert.equal(en.blocks.length, 44);
+test("English is the expected shape (47 blocks)", () => {
+  assert.equal(en.blocks.length, 47);
 });
 
 test("every language mirrors the English block structure one-for-one", () => {

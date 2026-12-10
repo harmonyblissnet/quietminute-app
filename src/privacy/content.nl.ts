@@ -3,7 +3,7 @@ import type { PrivacyDoc } from "./types";
 export const nl: PrivacyDoc = {
   title: "Privacy & je gegevens",
   back: "← terug",
-  updated: "Laatst bijgewerkt: 7 december 2026",
+  updated: "Laatst bijgewerkt: 10 december 2026",
   blocks: [
     {
       p: "The Quiet Minute (thequietminute.app) is een kleine mindfulness-praktijk van Naomi Etnel. Deze pagina legt in gewone taal uit wat er met je gegevens gebeurt. Kort gezegd: er is geen account, we vragen nooit je naam of e-mail, en bijna alles wat je doet blijft op je eigen apparaat. Wat je in de oefeningen schrijft, wordt helemaal nooit opgeslagen.",
@@ -38,7 +38,16 @@ export const nl: PrivacyDoc = {
       p: "**Er is geen Quiet Minute-account nodig** — nooit. The Daily Practice is een eenmalige aankoop.",
     },
     {
-      p: "De betaling verloopt via **Gumroad**, dat optreedt als **Merchant of Record** (de officiële verkoper): zij verwerken je betaling en regelen de btw. Wij zien je kaartgegevens nooit. Als verkoper kan Naomi de aankoopgegevens zien die Gumroad verstrekt — doorgaans je e-mailadres, het product, het bedrag, je land (voor de btw) en je licentiesleutel — via het dashboard van Gumroad, maar niet je volledige betaalkaartgegevens. Gumroad is de partij die je betaalgegevens verzamelt en bewaart, onder zijn eigen [privacybeleid](https://gumroad.com/privacy).",
+      p: "De betaling verloopt via **Gumroad**, dat optreedt als **Merchant of Record** (de officiële verkoper): Gumroad verwerkt je betaling en regelt de btw. Wij zien je kaartgegevens nooit, en Gumroad is de partij die je betaalgegevens verzamelt en bewaart, onder zijn eigen [privacybeleid](https://gumroad.com/privacy).",
+    },
+    {
+      p: "Welke gegevens ons bereiken, hangt af van de transactie. Als verkoper kunnen wij — via het dashboard en de verkoopexport van Gumroad — sommige van de volgende gegevens inzien die Gumroad beschikbaar stelt:",
+    },
+    {
+      p: "• je **naam en e-mailadres**, en andere contactgegevens;\n• **facturatie- of adresgegevens**, waar die worden verzameld;\n• **aankoop- en bestelgegevens** — de producten, data, bedragen, belastingen en valuta;\n• de **betaalmethode en transactiereferenties** — maar nooit je volledige betaalkaartgegevens;\n• je **licentiesleutels**, activeringsaantallen en licentiestatus;\n• **terugbetalingen, geschillen en toegangsstatus**;\n• **verwijzingsbron, marketingattributie en e-mailvoorkeuren**;\n• **productgebruik, informatie over het openen van e-mails, en eventuele beoordelingen of recensies**, waar beschikbaar.",
+    },
+    {
+      p: "Niet elk item geldt voor elke aankoop. We gebruiken de aankoopinformatie die Gumroad beschikbaar stelt alleen voor **orderadministratie, licentieverificatie, klantenservice, terugbetalingen en toepasselijke boekhoudkundige en wettelijke verplichtingen** — nooit voor marketing zonder een passende rechtsgrond. Deze informatie wordt door Gumroad bewaard en staat los van alles wat The Quiet Minute op je apparaat bewaart: je oefenteksten en je check-ins maken nooit deel uit van je Gumroad-aankoopgegevens.",
     },
     {
       p: "Om de betaalde laag te openen voer je je **Gumroad-licentiesleutel** in. Die sleutel wordt **op je apparaat bewaard** en wordt **naar ons verificatie-eindpunt en door naar Gumroad gestuurd** om de aankoop te bevestigen — zowel bij de eerste activering als, af en toe wanneer je **online** terugkomt, om 'm opnieuw te controleren. Alleen de sleutel gaat mee; nooit iets van wat je hebt geschreven.",
@@ -63,7 +72,7 @@ export const nl: PrivacyDoc = {
 
     { h: "Hosting & de diensten die we gebruiken" },
     {
-      p: "• **Vercel** host de site en draait onze kleine verificatiefunctie. Zoals elke host verwerken de servers van Vercel basale technische verzoekgegevens (zoals je IP-adres en browsertype) om de site te tonen en te beveiligen — standaard serverlogging, geen tracking door ons. [Privacybeleid van Vercel](https://vercel.com/legal/privacy-policy).\n• **Gumroad** verwerkt aankopen en licentiecontroles, zoals hierboven beschreven ([privacybeleid](https://gumroad.com/privacy)).\n• **Lettertypen worden zelf gehost.** De app serveert de lettertypen Cormorant Garamond en Jost vanaf onze eigen site en doet **geen verzoeken aan Google Fonts** of een andere derde partij voor lettertypen ([lettertypelicenties](/fonts/OFL.txt)).\n• Er worden **geen analyse-, advertentie- of trackingdiensten** gebruikt.",
+      p: "• **Vercel** host de site en draait onze kleine verificatiefunctie. Zoals elke host verwerken de servers van Vercel basale technische verzoekgegevens (zoals je IP-adres en browsertype) om de site te tonen en te beveiligen — standaard serverlogging, geen tracking door ons. Ons Vercel-team zit op een betaald (Pro) abonnement met **AI-training uitgeschakeld**, en Vercels **Data Processing Addendum** is van toepassing onder de standaard Pro-voorwaarden. [Privacybeleid van Vercel](https://vercel.com/legal/privacy-policy).\n• **Gumroad** verwerkt aankopen en licentiecontroles, zoals hierboven beschreven ([privacybeleid](https://gumroad.com/privacy)).\n• **Lettertypen worden zelf gehost.** De app serveert de lettertypen Cormorant Garamond en Jost vanaf onze eigen site en doet **geen verzoeken aan Google Fonts** of een andere derde partij voor lettertypen ([lettertypelicenties](/fonts/OFL.txt)).\n• Er worden **geen analyse-, advertentie- of trackingdiensten** gebruikt.",
     },
     {
       p: "**Niet actief:** de code bevat een slapende inlogcomponent (Supabase) uit een eerder ontwerp — die staat uit en **er worden geen gegevens naartoe gestuurd**. De Substack-integratie hierboven is gepland, nog niet actief.",
@@ -77,7 +86,7 @@ export const nl: PrivacyDoc = {
     { h: "Waarom we gegevens verwerken, en de rechtsgrond" },
     { p: "Omdat we bijna niets bewaren, is er weinig voor ons om te verwerken:" },
     {
-      p: "• **De site draaien en beveiligen** (technische verzoekgegevens bij Vercel) — ons *gerechtvaardigd belang* om een werkende, veilige dienst te leveren.\n• **Je aankoop verifiëren** (je licentiesleutel, gestuurd naar ons eindpunt en Gumroad) — om de *overeenkomst uit te voeren* voor de betaalde toegang die je kocht, en ons *gerechtvaardigd belang* om misbruik te voorkomen.\n• **Betaling** — afgehandeld door Gumroad als Merchant of Record onder zijn eigen rechtsgronden.\n• **Inhoud en instellingen op je apparaat** (check-ins, kalender, taal) — op *jouw initiatief* opgeslagen om de functies te leveren die je gebruikt; dit blijft op je apparaat en wordt niet door ons verwerkt.",
+      p: "• **De site draaien en beveiligen** (technische verzoekgegevens bij Vercel) — ons *gerechtvaardigd belang* om een werkende, veilige dienst te leveren.\n• **Je aankoop beheren** (je licentiesleutel, gestuurd naar ons eindpunt en Gumroad, en de bestelgegevens die Gumroad beschikbaar stelt) — om de *overeenkomst uit te voeren* voor de betaalde toegang die je kocht, inclusief licentieverificatie, ondersteuning en terugbetalingen; ons *gerechtvaardigd belang* om misbruik te voorkomen; en, voor fiscale en boekhoudkundige administratie, een *wettelijke verplichting*.\n• **Betaling** — afgehandeld door Gumroad als Merchant of Record onder zijn eigen rechtsgronden.\n• **Inhoud en instellingen op je apparaat** (check-ins, kalender, taal) — op *jouw initiatief* opgeslagen om de functies te leveren die je gebruikt; dit blijft op je apparaat en wordt niet door ons verwerkt.",
     },
     { p: "We gebruiken je gegevens niet voor advertenties of profilering, en we verkopen ze niet." },
 
@@ -91,7 +100,7 @@ export const nl: PrivacyDoc = {
       p: "De enige partijen die persoonsgegevens ontvangen zijn onze dienstverleners: **Vercel** (hosting) en **Gumroad** (betalingen en licentieverificatie). We verkopen of delen je gegevens met niemand anders.",
     },
     {
-      p: "Vercel en Gumroad zijn gevestigd in de Verenigde Staten en kunnen gegevens buiten de Europese Economische Ruimte verwerken. Waar dat gebeurt, is het de bedoeling dat zulke doorgiften steunen op **passende waarborgen** — bijvoorbeeld de EU-modelcontractbepalingen (SCC's) en/of het EU–VS Data Privacy Framework — zoals beschreven in het eigen privacybeleid van elke dienstverlener.",
+      p: "Vercel en Gumroad zijn gevestigd in de Verenigde Staten, dus een deel van de verwerking kan buiten de Europese Economische Ruimte plaatsvinden. Voor **Vercel** geldt onder ons Pro-abonnement een Data Processing Addendum, met daarin de EU-**modelcontractbepalingen** (Standard Contractual Clauses) voor toepasselijke internationale doorgiften. Voor **Gumroad** is het de bedoeling dat zulke doorgiften steunen op passende waarborgen — bijvoorbeeld de modelcontractbepalingen en/of het EU–US Data Privacy Framework — zoals beschreven in zijn eigen privacybeleid. Dit beschrijft de waarborgen die gelden of beoogd zijn; het is geen bewering dat aan elke eis voor internationale doorgifte of de AVG automatisch is voldaan.",
     },
 
     { h: "Je rechten" },

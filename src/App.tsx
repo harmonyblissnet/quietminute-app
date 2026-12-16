@@ -142,6 +142,8 @@ const css = `
   .wi-item-sub { font-size: 12.5px; color: ${palette.textLight}; font-weight: 300; line-height: 1.6; }
   .wi-forever { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-style: italic; font-size: 17px; color: ${palette.textMid}; text-align: center; }
   .wi-price { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size: 24px; color: ${palette.textDark}; font-weight: 400; }
+  .wi-price-block { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .wi-tax { font-size: 12px; color: ${palette.textLight}; font-family: 'Jost', -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 300; text-align: center; line-height: 1.5; max-width: 300px; }
   .wi-free { font-size: 11px; color: ${palette.textLight}; font-style: italic; font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; }
   .wi-note { font-size: 13px; color: ${palette.textMid}; font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-style: italic; text-align: center; }
   .unlock-links { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }

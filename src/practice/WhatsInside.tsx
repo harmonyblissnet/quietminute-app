@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PRICE, GUMROAD_URL } from "./data";
+import { GUMROAD_URL } from "./data";
 import { useT, T } from "../i18n/LanguageContext";
 import { saveAccess } from "./accessStorage";
 
@@ -90,7 +90,10 @@ export function WhatsInside({ onBack, onUnlocked }: { onBack: () => void; onUnlo
 
       <div className="practice-rule" />
       <p className="wi-forever">{t("wi.forever")}</p>
-      <p className="wi-price">{PRICE}</p>
+      <div className="wi-price-block">
+        <p className="wi-price">{t("wi.price")}</p>
+        <p className="wi-tax">{t("wi.tax")}</p>
+      </div>
 
       {/* Option 1 — buy once via Gumroad, then reveal the license-key field. */}
       <a

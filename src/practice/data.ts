@@ -11,7 +11,10 @@ export type BreathingPattern = {
 };
 export type Sound = { id: string; label: string; file: string | null };
 
-export const PRICE = "€24,99";
+// The one-time unlock price is shown on the unlock screen, localized per
+// language in i18n (`wi.price` / `wi.tax`). The base product price is €24.78
+// (tax-exclusive); Gumroad, as Merchant of Record, adds any applicable tax at
+// checkout based on the buyer's location, so the final total varies.
 
 // Public Gumroad product link for the "Buy once" button (safe in the browser).
 // VITE_GUMROAD_PRODUCT_URL can override it; this default means no env config is
